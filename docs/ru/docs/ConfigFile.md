@@ -252,9 +252,11 @@ environment:
 
 > Когда сервис зависит от другого сервиса у которого [restart](#service-restart) имеет значение `no` (временный сервис) то после окончания работы временного сервиса данный сервис будет перезапущен.
 
+> Данная директива работает **совершенно не так как в `docker.compose.yaml`**, здесь она указывет что сервис должен быть запущен только после того как отработает сервис от которого он зависит. [Смотрите пример](https://github.com/kolserdav/conhos-cli/blob/master/examples/0config/nextjs.conhos.yml) как в приложении Next.js `builder` работает перед запуском NextJs через механизм `depends_on`.
+
 ```yml
 depends_on:
-  - postgres0
+  - builder
 ```
 
 ### Загрузка файлов из Git [![якорь](https://conhos.ru/images/icons/link.svg)](#git)

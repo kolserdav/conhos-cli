@@ -252,9 +252,11 @@ Array of service names that must be started before this service.
 
 > When a service depends on another service that has [restart](#service-restart) set to `no` (temporary service), then after the temporary service finishes working, this service will be restarted.
 
+> This directive works **completely differently than it does in `docker-compose.yaml`**; here, it specifies that a service should only be started after the service it depends on has finished its execution. [See an example](https://github.com/kolserdav/conhos-cli/blob/master/examples/0config/nextjs.conhos.yml) of how a `builder` service runs before a Next.js application starts, using the `depends_on` mechanism.
+
 ```yml
 depends_on:
-  - postgres0
+  - builder
 ```
 
 ### Downloading files from Git [![anchor](https://conhos.ru/images/icons/link.svg)](#git)
