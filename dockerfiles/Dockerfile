@@ -1,4 +1,4 @@
-FROM node:lts-bookworm-slim
+FROM node:24.22.3-alpine3.24
 
 WORKDIR /home
 

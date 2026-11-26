@@ -1,11 +1,11 @@
-FROM node:lts-trixie-slim AS builder
+FROM node:24.22.3-trixie-slim AS builder
 
 WORKDIR /conhos-vscode
 COPY --from=conhos-vscode . .
 
 RUN npm i && npm run prebuild
 
-FROM node:lts-bookworm-slim
+FROM node:24.22.3-trixie-slim
 
 WORKDIR /home
 
