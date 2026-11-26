@@ -4,15 +4,14 @@ NAME = cli-dev
 NAME_PROD = cli
 DOCKERFILE = Dockerfile.dev
 DOCKERFILE_PROD = Dockerfile
+TAG = 5.0.2
 
 deploy:
 	make build
-	make restart
 deploy-prod:
 	make build-prod
-	make restart-prod
 build:
-	docker buildx build --build-context conhos-vscode=../conhos-vscode -f dockerfiles/$(DOCKERFILE) --tag $(REGISTRY_URL)/$(PREFIX)/$(NAME):latest --output="type=registry" .
+	docker buildx build --build-context conhos-vscode=../conhos-vscode -f dockerfiles/$(DOCKERFILE) --tag $(REGISTRY_URL)/$(PREFIX)/$(NAME):latest --tag $(REGISTRY_URL)/$(PREFIX)/$(NAME):$(TAG) --output="type=registry" .
 build-prod:
 	make build NAME=$(NAME_PROD) DOCKERFILE=$(DOCKERFILE_PROD)
 restart:
