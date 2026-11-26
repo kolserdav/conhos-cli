@@ -1,6 +1,10 @@
 # List of changes
 
-**5.0.1-IN PROGRESS**
+**5.0.2-IN PROGRESS**
+
+`[Website]` Improved the appearance of the template selection screen when creating a project
+
+**5.0.1**
 
 - `[Core]` Fixed a bug where disk space usage statistics were calculated incorrectly
 - `[Website]` Fixed a bug with the 'Update statistics' button on the Service page
