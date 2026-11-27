@@ -61,4 +61,4 @@ conhos deploy
 
 Продолжить изучение
 
-[Хостинг Golang mariadb <<<](./HostingGolangmariadb.md) | [>>> Хостинг Golang Rabbitmq](./HostingGolangRabbitmq.md)
+[Хостинг Golang Mariadb <<<](./HostingGolangMariadb.md) | [>>> Хостинг Golang Rabbitmq](./HostingGolangRabbitmq.md)

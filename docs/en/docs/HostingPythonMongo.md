@@ -61,4 +61,4 @@ conhos deploy
 
 Continue studying
 
-[Hosting Python mariadb <<<](./HostingPythonmariadb.md) | [>>> Hosting Python Rabbitmq](./HostingPythonRabbitmq.md)
+[Hosting Python Mariadb <<<](./HostingPythonMariadb.md) | [>>> Hosting Python Rabbitmq](./HostingPythonRabbitmq.md)

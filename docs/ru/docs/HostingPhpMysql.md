@@ -61,4 +61,4 @@ conhos deploy
 
 Продолжить изучение
 
-[Хостинг Php postgres <<<](./HostingPhppostgres.md) | [>>> Хостинг Php Mariadb](./HostingPhpMariadb.md)
+[Хостинг Php Postgres <<<](./HostingPhpPostgres.md) | [>>> Хостинг Php Mariadb](./HostingPhpMariadb.md)

@@ -61,4 +61,4 @@ conhos deploy
 
 Продолжить изучение
 
-[Хостинг Ruby mysql <<<](./HostingRubymysql.md) | [>>> Хостинг Ruby Mongo](./HostingRubyMongo.md)
+[Хостинг Ruby Mysql <<<](./HostingRubyMysql.md) | [>>> Хостинг Ruby Mongo](./HostingRubyMongo.md)

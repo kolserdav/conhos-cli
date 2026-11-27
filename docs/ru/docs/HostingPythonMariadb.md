@@ -61,4 +61,4 @@ conhos deploy
 
 Продолжить изучение
 
-[Хостинг Python mysql <<<](./HostingPythonmysql.md) | [>>> Хостинг Python Mongo](./HostingPythonMongo.md)
+[Хостинг Python Mysql <<<](./HostingPythonMysql.md) | [>>> Хостинг Python Mongo](./HostingPythonMongo.md)

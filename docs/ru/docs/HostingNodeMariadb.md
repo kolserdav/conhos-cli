@@ -61,4 +61,4 @@ conhos deploy
 
 Продолжить изучение
 
-[Хостинг Node mysql <<<](./HostingNodemysql.md) | [>>> Хостинг Node Mongo](./HostingNodeMongo.md)
+[Хостинг Node Mysql <<<](./HostingNodeMysql.md) | [>>> Хостинг Node Mongo](./HostingNodeMongo.md)

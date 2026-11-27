@@ -61,4 +61,4 @@ conhos deploy
 
 Continue studying
 
-[Hosting Rust mariadb <<<](./HostingRustmariadb.md) | [>>> Hosting Rust Rabbitmq](./HostingRustRabbitmq.md)
+[Hosting Rust Mariadb <<<](./HostingRustMariadb.md) | [>>> Hosting Rust Rabbitmq](./HostingRustRabbitmq.md)

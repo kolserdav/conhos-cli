@@ -61,4 +61,4 @@ conhos deploy
 
 Continue studying
 
-[Hosting Golang postgres <<<](./HostingGolangpostgres.md) | [>>> Hosting Golang Mariadb](./HostingGolangMariadb.md)
+[Hosting Golang Postgres <<<](./HostingGolangPostgres.md) | [>>> Hosting Golang Mariadb](./HostingGolangMariadb.md)

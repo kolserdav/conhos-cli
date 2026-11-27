@@ -61,4 +61,4 @@ conhos deploy
 
 Continue studying
 
-[Hosting Php mongo <<<](./HostingPhpmongo.md) | [>>> Hosting Php Adminer](./HostingPhpAdminer.md)
+[Hosting Php Mongo <<<](./HostingPhpMongo.md) | [>>> Hosting Ruby](./HostingRuby.md)

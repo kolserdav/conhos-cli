@@ -61,4 +61,4 @@ conhos deploy
 
 Продолжить изучение
 
-[Хостинг Ruby postgres <<<](./HostingRubypostgres.md) | [>>> Хостинг Ruby Mariadb](./HostingRubyMariadb.md)
+[Хостинг Ruby Postgres <<<](./HostingRubyPostgres.md) | [>>> Хостинг Ruby Mariadb](./HostingRubyMariadb.md)

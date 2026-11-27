@@ -61,4 +61,4 @@ conhos deploy
 
 Продолжить изучение
 
-[Хостинг Node postgres <<<](./HostingNodepostgres.md) | [>>> Хостинг Node Mariadb](./HostingNodeMariadb.md)
+[Хостинг Node Postgres <<<](./HostingNodePostgres.md) | [>>> Хостинг Node Mariadb](./HostingNodeMariadb.md)

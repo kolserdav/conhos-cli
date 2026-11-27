@@ -61,4 +61,4 @@ conhos deploy
 
 Продолжить изучение
 
-[Хостинг Ruby mariadb <<<](./HostingRubymariadb.md) | [>>> Хостинг Ruby Rabbitmq](./HostingRubyRabbitmq.md)
+[Хостинг Ruby Mariadb <<<](./HostingRubyMariadb.md) | [>>> Хостинг Ruby Rabbitmq](./HostingRubyRabbitmq.md)

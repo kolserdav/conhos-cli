@@ -61,4 +61,4 @@ conhos deploy
 
 Continue studying
 
-[Hosting Rust redis <<<](./HostingRustredis.md) | [>>> Hosting Rust Mysql](./HostingRustMysql.md)
+[Hosting Rust Redis <<<](./HostingRustRedis.md) | [>>> Hosting Rust Mysql](./HostingRustMysql.md)

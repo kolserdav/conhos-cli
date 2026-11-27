@@ -61,4 +61,4 @@ conhos deploy
 
 Продолжить изучение
 
-[Хостинг Python mariadb <<<](./HostingPythonmariadb.md) | [>>> Хостинг Python Rabbitmq](./HostingPythonRabbitmq.md)
+[Хостинг Python Mariadb <<<](./HostingPythonMariadb.md) | [>>> Хостинг Python Rabbitmq](./HostingPythonRabbitmq.md)

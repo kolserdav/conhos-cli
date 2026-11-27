@@ -148,7 +148,7 @@ Sets the automatic service restart policy.
 - `on-failure` - Restarts only on crash
   > This value is preferable for services that do not need to be restarted when files change, such as those running on `php-fpm`.
 - `no` - never restarts (temporary service)
-  > This value is preferable for temporary services. Which can be used, for example, together with [depends_on](#depends-on), to build a project in a more powerful service.
+  > This value is preferable for temporary services. Which can be used, for example, together with [init_containers](#init-containers), to build a project in a more powerful service.
 
 ```yml
 # Optional
@@ -246,16 +246,14 @@ environment:
   - PORT=3000
 ```
 
-### Startup order [![anchor](https://conhos.ru/images/icons/link.svg)](#depends-on)
+### Startup order [![anchor](https://conhos.ru/images/icons/link.svg)](#init-containers)
 
 Array of service names that must be started before this service.
 
-> When a service depends on another service that has [restart](#service-restart) set to `no` (temporary service), then after the temporary service finishes working, this service will be restarted.
-
-> This directive works **completely differently than it does in `docker-compose.yaml`**; here, it specifies that a service should only be started after the service it depends on has finished its execution. [See an example](https://github.com/kolserdav/conhos-cli/blob/master/examples/0config/nextjs.conhos.yml) of how a `builder` service runs before a Next.js application starts, using the `depends_on` mechanism.
+> This directive functions like [`initContainers` in Kubernetes](https://kubernetes.io/docs/concepts/workloads/pods/init-containers/); it specifies that a service should only be started after the service it depends on has finished executing. [See an example of how a `builder` service runs before a Next.js application starts, using the `init_containers` mechanism](https://github.com/kolserdav/conhos-cli/blob/master/examples/0config/nextjs.conhos.yml).
 
 ```yml
-depends_on:
+init_containers:
   - builder
 ```
 

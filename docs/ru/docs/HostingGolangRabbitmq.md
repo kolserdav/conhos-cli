@@ -61,4 +61,4 @@ conhos deploy
 
 Продолжить изучение
 
-[Хостинг Golang mongo <<<](./HostingGolangmongo.md) | [>>> Хостинг Golang Adminer](./HostingGolangAdminer.md)
+[Хостинг Golang Mongo <<<](./HostingGolangMongo.md) | [>>> Хостинг Php](./HostingPhp.md)

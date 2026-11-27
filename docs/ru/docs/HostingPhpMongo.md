@@ -61,4 +61,4 @@ conhos deploy
 
 Продолжить изучение
 
-[Хостинг Php mariadb <<<](./HostingPhpmariadb.md) | [>>> Хостинг Php Rabbitmq](./HostingPhpRabbitmq.md)
+[Хостинг Php Mariadb <<<](./HostingPhpMariadb.md) | [>>> Хостинг Php Rabbitmq](./HostingPhpRabbitmq.md)

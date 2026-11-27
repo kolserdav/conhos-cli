@@ -61,4 +61,4 @@ conhos deploy
 
 Продолжить изучение
 
-[Хостинг Node redis <<<](./HostingNoderedis.md) | [>>> Хостинг Node Mysql](./HostingNodeMysql.md)
+[Хостинг Node Redis <<<](./HostingNodeRedis.md) | [>>> Хостинг Node Mysql](./HostingNodeMysql.md)

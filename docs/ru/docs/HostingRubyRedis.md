@@ -61,4 +61,4 @@ conhos deploy
 
 Продолжить изучение
 
-[Хостинг Php  <<<](./HostingPhp.md) | [>>> Хостинг Ruby Postgres](./HostingRubyPostgres.md)
+[Хостинг Php <<<](./HostingPhp.md) | [>>> Хостинг Ruby Postgres](./HostingRubyPostgres.md)

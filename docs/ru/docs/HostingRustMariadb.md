@@ -61,4 +61,4 @@ conhos deploy
 
 Продолжить изучение
 
-[Хостинг Rust mysql <<<](./HostingRustmysql.md) | [>>> Хостинг Rust Mongo](./HostingRustMongo.md)
+[Хостинг Rust Mysql <<<](./HostingRustMysql.md) | [>>> Хостинг Rust Mongo](./HostingRustMongo.md)

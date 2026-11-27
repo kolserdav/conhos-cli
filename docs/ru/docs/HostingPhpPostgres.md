@@ -61,4 +61,4 @@ conhos deploy
 
 Продолжить изучение
 
-[Хостинг Php redis <<<](./HostingPhpredis.md) | [>>> Хостинг Php Mysql](./HostingPhpMysql.md)
+[Хостинг Php Redis <<<](./HostingPhpRedis.md) | [>>> Хостинг Php Mysql](./HostingPhpMysql.md)

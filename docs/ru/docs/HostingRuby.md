@@ -57,4 +57,4 @@ conhos deploy
 
 Продолжить изучение
 
-[Хостинг Ruby mongo <<<](./HostingRubymongo.md) | [>>> Хостинг Ruby Adminer](./HostingRubyAdminer.md)
+[Хостинг Php <<<](./HostingPhp.md) | [>>> Файл конфигурации](./ConfigFile.md)

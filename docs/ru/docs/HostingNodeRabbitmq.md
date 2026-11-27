@@ -61,4 +61,4 @@ conhos deploy
 
 Продолжить изучение
 
-[Хостинг Node mongo <<<](./HostingNodemongo.md) | [>>> Хостинг Node Adminer](./HostingNodeAdminer.md)
+[Хостинг Node Mongo <<<](./HostingNodeMongo.md) | [>>> Хостинг Rust](./HostingRust.md)

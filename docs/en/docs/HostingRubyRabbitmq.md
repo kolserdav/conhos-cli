@@ -61,4 +61,4 @@ conhos deploy
 
 Continue studying
 
-[Hosting Ruby mongo <<<](./HostingRubymongo.md) | [>>> Hosting Ruby Adminer](./HostingRubyAdminer.md)
+[Hosting Ruby Mongo <<<](./HostingRubyMongo.md) | [>>> Config file](./ConfigFile.md)

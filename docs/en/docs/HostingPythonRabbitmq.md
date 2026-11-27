@@ -61,4 +61,4 @@ conhos deploy
 
 Continue studying
 
-[Hosting Python mongo <<<](./HostingPythonmongo.md) | [>>> Hosting Python Adminer](./HostingPythonAdminer.md)
+[Hosting Python Mongo <<<](./HostingPythonMongo.md) | [>>> Hosting Golang](./HostingGolang.md)

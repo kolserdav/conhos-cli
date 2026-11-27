@@ -61,4 +61,4 @@ conhos deploy
 
 Continue studying
 
-[Hosting Php mysql <<<](./HostingPhpmysql.md) | [>>> Hosting Php Mongo](./HostingPhpMongo.md)
+[Hosting Php Mysql <<<](./HostingPhpMysql.md) | [>>> Hosting Php Mongo](./HostingPhpMongo.md)

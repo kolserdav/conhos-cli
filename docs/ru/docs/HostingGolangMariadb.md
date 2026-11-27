@@ -61,4 +61,4 @@ conhos deploy
 
 Продолжить изучение
 
-[Хостинг Golang mysql <<<](./HostingGolangmysql.md) | [>>> Хостинг Golang Mongo](./HostingGolangMongo.md)
+[Хостинг Golang Mysql <<<](./HostingGolangMysql.md) | [>>> Хостинг Golang Mongo](./HostingGolangMongo.md)

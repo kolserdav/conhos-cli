@@ -61,4 +61,4 @@ conhos deploy
 
 Продолжить изучение
 
-[Хостинг Node mariadb <<<](./HostingNodemariadb.md) | [>>> Хостинг Node Rabbitmq](./HostingNodeRabbitmq.md)
+[Хостинг Node Mariadb <<<](./HostingNodeMariadb.md) | [>>> Хостинг Node Rabbitmq](./HostingNodeRabbitmq.md)

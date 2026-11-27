@@ -61,4 +61,4 @@ conhos deploy
 
 Continue studying
 
-[Hosting Python redis <<<](./HostingPythonredis.md) | [>>> Hosting Python Mysql](./HostingPythonMysql.md)
+[Hosting Python Redis <<<](./HostingPythonRedis.md) | [>>> Hosting Python Mysql](./HostingPythonMysql.md)

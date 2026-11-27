@@ -61,4 +61,4 @@ conhos deploy
 
 Continue studying
 
-[Hosting Rust postgres <<<](./HostingRustpostgres.md) | [>>> Hosting Rust Mariadb](./HostingRustMariadb.md)
+[Hosting Rust Postgres <<<](./HostingRustPostgres.md) | [>>> Hosting Rust Mariadb](./HostingRustMariadb.md)

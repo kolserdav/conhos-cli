@@ -61,4 +61,4 @@ conhos deploy
 
 Продолжить изучение
 
-[Хостинг Golang redis <<<](./HostingGolangredis.md) | [>>> Хостинг Golang Mysql](./HostingGolangMysql.md)
+[Хостинг Golang Redis <<<](./HostingGolangRedis.md) | [>>> Хостинг Golang Mysql](./HostingGolangMysql.md)

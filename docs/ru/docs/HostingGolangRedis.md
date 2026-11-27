@@ -61,4 +61,4 @@ conhos deploy
 
 Продолжить изучение
 
-[Хостинг Python  <<<](./HostingPython.md) | [>>> Хостинг Golang Postgres](./HostingGolangPostgres.md)
+[Хостинг Python <<<](./HostingPython.md) | [>>> Хостинг Golang Postgres](./HostingGolangPostgres.md)

@@ -61,4 +61,4 @@ conhos deploy
 
 Продолжить изучение
 
-[Хостинг Rust  <<<](./HostingRust.md) | [>>> Хостинг Python Postgres](./HostingPythonPostgres.md)
+[Хостинг Rust <<<](./HostingRust.md) | [>>> Хостинг Python Postgres](./HostingPythonPostgres.md)

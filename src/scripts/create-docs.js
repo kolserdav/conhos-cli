@@ -76,10 +76,13 @@ if (!existsSync(RESOURCES_GENERATED_PATH)) {
 }
 
 const tempDir = readdirSync(TEMPLATES_PATH);
+let sitemap = '';
 
 tempDir.forEach((item) => {
-  createTemplate(item);
+  sitemap += createTemplate(item);
 });
+
+writeFileSync(SITEMAP_PATH, sitemap);
 
 /**
  * @param {{
@@ -88,34 +91,30 @@ tempDir.forEach((item) => {
  *  postfixArray: string[];
  *  postfixIndex: number;
  *  lang: string;
- *  _currentItem: string
+ *  _currentItem: string;
  * }} param0
  * @returns
  */
 function getBackLink({ index, array, postfixArray, postfixIndex, lang, _currentItem }) {
-  const postfix =
-    postfixIndex === 0
-      ? ''
-      : postfixArray[postfixIndex - 1]
-      ? firstCapitalize(postfixArray[postfixIndex - 1]) !== undefined
-        ? postfixArray[postfixIndex - 1]
-        : ''
-      : '';
+  const prevPostfixRaw = postfixIndex > 0 ? postfixArray[postfixIndex - 1] : '';
+  const postfix = prevPostfixRaw ? firstCapitalize(prevPostfixRaw) : '';
+  const currentCapitalized = firstCapitalize(_currentItem);
+
   return {
     BACK_LINK_NAME:
-      index === 0 || firstCapitalize(_currentItem) === postfix
+      index === 0 || currentCapitalized === postfix
         ? lang === 'ru'
           ? 'Начало работы'
           : 'Getting started'
         : array[index - 1]
         ? `${lang === 'ru' ? 'Хостинг ' : 'Hosting '}${firstCapitalize(
             array[index - 1]
-          )} ${postfix}`
+          )} ${postfix}`.trim()
         : lang === 'ru'
         ? 'Файл конфигурации'
         : 'Config file',
     BACK_LINK:
-      index === 0 || firstCapitalize(_currentItem) === postfix
+      index === 0 || currentCapitalized === postfix
         ? './GettingsStarted.md'
         : array[index - 1]
         ? `./${getDatabaseFileName({
@@ -140,31 +139,26 @@ function getBackLink({ index, array, postfixArray, postfixIndex, lang, _currentI
  * @returns
  */
 function getForwardLink({ index, array, postfixArray, postfixIndex, lang, _currentItem }) {
-  const postfix =
-    postfixIndex === postfixArray.length - 1
-      ? ''
-      : postfixArray[postfixIndex + 1]
-      ? firstCapitalize(
-          postfixArray[postfixIndex + 1] !== undefined
-            ? postfixArray[postfixIndex + 1]
-            : postfixArray[0]
-        )
-      : '';
+  const nextPostfixRaw =
+    postfixIndex < postfixArray.length - 1 ? postfixArray[postfixIndex + 1] : '';
+  const postfix = nextPostfixRaw ? firstCapitalize(nextPostfixRaw) : '';
+  const currentCapitalized = firstCapitalize(_currentItem);
+
   return {
     FORWARD_LINK_NAME:
-      index === array.length - 1 || firstCapitalize(_currentItem) === postfix
+      index === array.length - 1 || currentCapitalized === postfix
         ? lang === 'ru'
           ? 'Файл конфигурации'
           : 'Config file'
         : array[index + 1]
         ? `${lang === 'ru' ? 'Хостинг ' : 'Hosting '}${firstCapitalize(
             array[index + 1]
-          )} ${postfix}`
+          )} ${postfix}`.trim()
         : lang === 'ru'
         ? 'Начало работы'
         : 'Getting started',
     FORWARD_LINK:
-      index === array.length - 1 || firstCapitalize(_currentItem) === postfix
+      index === array.length - 1 || currentCapitalized === postfix
         ? './ConfigFile.md'
         : array[index + 1]
         ? `./${getDatabaseFileName({
@@ -179,12 +173,19 @@ function getForwardLink({ index, array, postfixArray, postfixIndex, lang, _curre
 
 /**
  * @param {string} lang
+ * @returns {string}
  */
 function createTemplate(lang) {
   const templatePath = resolve(TEMPLATES_PATH, lang, 'Hosting.template.md');
   const template = readFileSync(templatePath).toString();
   const templateDatabasePath = resolve(TEMPLATES_PATH, lang, 'HostingDatabase.template.md');
   const templateDatabase = readFileSync(templateDatabasePath).toString();
+
+  const customServices = SERVICES_CUSTOM.filter((service) => service !== 'custom');
+  const commonServices = SERVICES_COMMON.filter(
+    (service) => !SERVICES_COMMON_PUBLIC.includes(as(service))
+  );
+
   /**
    * @type {DocHostingDatabase[]}
    */
@@ -193,12 +194,20 @@ function createTemplate(lang) {
    * @type {DocHosting[]}
    */
   const dataD = [];
-  SERVICES_CUSTOM.forEach((item, index, array) => {
+
+  customServices.forEach((item, index, array) => {
     const {
       BACK_LINK,
       BACK_LINK_NAME,
       index: indexBackLink,
-    } = getBackLink({ index, lang, array, postfixArray: [], postfixIndex: 0, _currentItem: '1' });
+    } = getBackLink({
+      index,
+      lang,
+      array,
+      postfixArray: [],
+      postfixIndex: 0,
+      _currentItem: '1',
+    });
     const {
       FORWARD_LINK,
       FORWARD_LINK_NAME,
@@ -212,32 +221,19 @@ function createTemplate(lang) {
       _currentItem: '1',
     });
 
-    /**
-     * @type {DocHosting}
-     */
-    const dataItem = {
-      NAME: firstCapitalize(item),
-      TYPE: item,
-      HUB: 'https://conhos.ru/registry/',
-      COMMAND: COMMAND_DEFAULT[item],
-      LINKS: '',
-      EXCLUDE: EXCLUDE_DEFAULT[item][0],
-      BACK_LINK,
-      BACK_LINK_NAME,
-      FORWARD_LINK,
-      FORWARD_LINK_NAME,
-    };
-    SERVICES_COMMON.forEach((_item, _index, _array) => {
-      if (SERVICES_COMMON_PUBLIC.indexOf(as(_item)) !== -1) {
-        return;
-      }
+    let links = '';
 
+    commonServices.forEach((_item, _index, _array) => {
       const DATABASE_NAME = firstCapitalize(_item);
-      const dbFilename = getDatabaseFileName({ name: dataItem.NAME, databaseName: DATABASE_NAME });
-      dataItem.LINKS +=
+      const dbFilename = getDatabaseFileName({
+        name: firstCapitalize(item),
+        databaseName: DATABASE_NAME,
+      });
+
+      links +=
         lang === 'en'
-          ? `- [${dataItem.NAME} with database ${DATABASE_NAME}](./${dbFilename})  \n`
-          : `- [${dataItem.NAME} с базой данных ${DATABASE_NAME}](./${dbFilename})  \n`;
+          ? `- [${firstCapitalize(item)} with database ${DATABASE_NAME}](./${dbFilename})  \n`
+          : `- [${firstCapitalize(item)} с базой данных ${DATABASE_NAME}](./${dbFilename})  \n`;
 
       const {
         BACK_LINK: _BACK_LINK,
@@ -251,6 +247,7 @@ function createTemplate(lang) {
         postfixIndex: _index,
         _currentItem: _item,
       });
+
       const {
         FORWARD_LINK: _FORWARD_LINK,
         FORWARD_LINK_NAME: _FORWARD_LINK_NAME,
@@ -263,24 +260,41 @@ function createTemplate(lang) {
         postfixIndex: _index,
         _currentItem: _item,
       });
-      if (postfixBack) {
-        dataItem.BACK_LINK = _BACK_LINK;
-        dataItem.BACK_LINK_NAME = _BACK_LINK_NAME;
-      }
-
-      if (postfixForward) {
-        dataItem.FORWARD_LINK = _FORWARD_LINK;
-        dataItem.FORWARD_LINK_NAME = _FORWARD_LINK_NAME;
-      }
 
       data.push({
-        ...dataItem,
+        NAME: firstCapitalize(item),
+        TYPE: item,
+        HUB: 'https://conhos.ru/registry/',
+        COMMAND: COMMAND_DEFAULT[item],
+        LINKS: '',
+        EXCLUDE: EXCLUDE_DEFAULT[item][0],
+        BACK_LINK: postfixBack ? _BACK_LINK : BACK_LINK,
+        BACK_LINK_NAME: postfixBack ? _BACK_LINK_NAME : BACK_LINK_NAME,
+        FORWARD_LINK: postfixForward ? _FORWARD_LINK : FORWARD_LINK,
+        FORWARD_LINK_NAME: postfixForward ? _FORWARD_LINK_NAME : FORWARD_LINK_NAME,
         DATABASE_NAME,
         DATABASE: _item,
         DATABASE_UPPERCASE: _item.toUpperCase(),
         ENVIRONMENT: '',
       });
     });
+
+    /**
+     * @type {DocHosting}
+     */
+    const dataItem = {
+      NAME: firstCapitalize(item),
+      TYPE: item,
+      HUB: 'https://conhos.ru/registry/',
+      COMMAND: COMMAND_DEFAULT[item],
+      LINKS: links,
+      EXCLUDE: EXCLUDE_DEFAULT[item][0],
+      BACK_LINK,
+      BACK_LINK_NAME,
+      FORWARD_LINK,
+      FORWARD_LINK_NAME,
+    };
+
     dataD.push(dataItem);
   });
 
@@ -288,13 +302,9 @@ function createTemplate(lang) {
    * @type {Metadata[]}
    */
   const metadata = [];
-
-  let sitemap = '';
+  let langSitemap = '';
 
   data.forEach((item) => {
-    if (item.TYPE === 'custom') {
-      return;
-    }
     const keys = Object.keys(item);
     let result = `${templateDatabase}`;
     keys.forEach((_item) => {
@@ -321,16 +331,11 @@ function createTemplate(lang) {
           ? `hosting,${item.TYPE},${item.DATABASE}`
           : `hosting,${item.TYPE},${item.DATABASE},дешево`,
     });
-    if (lang === 'ru') {
-      sitemap += createSitemapRecord({ filename });
-    }
+    langSitemap += createSitemapRecord({ filename, lang });
     writeFileSync(destPath, result);
   });
 
   dataD.forEach((item) => {
-    if (item.TYPE === 'custom') {
-      return;
-    }
     const keys = Object.keys(item);
     let result = `${template}`;
     keys.forEach((_item) => {
@@ -351,13 +356,11 @@ function createTemplate(lang) {
       keywords: lang === 'en' ? `hosting,${item.TYPE}` : `хостинг,${item.TYPE},дешево`,
     });
 
-    if (lang === 'ru') {
-      sitemap += createSitemapRecord({ filename });
-    }
+    langSitemap += createSitemapRecord({ filename, lang });
   });
 
   writeFileSync(`${METADATA_FILE_PREFIX}-${lang}.json`, JSON.stringify(metadata));
-  writeFileSync(SITEMAP_PATH, sitemap);
+  return langSitemap;
 }
 
 /**
@@ -393,15 +396,41 @@ function getEnvironmentRegexp(name) {
 }
 
 /**
+ * @param {string} filename
+ */
+function docsFileToSlug(filename) {
+  const UPPERCASE_DOCS = ['CHANGELOG', 'TROUBLESHOOTING'];
+  const UPPERCASE_SET = new Set(UPPERCASE_DOCS.map((name) => name.toUpperCase()));
+  const base = filename.replace(/\.md$/i, '').trim();
+
+  if (UPPERCASE_SET.has(base.toUpperCase()) && base === base.toUpperCase()) {
+    return base.toLowerCase();
+  }
+
+  return base
+    .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
+    .replace(/([A-Z])([A-Z][a-z])/g, '$1-$2')
+    .toLowerCase();
+}
+
+/**
  * @param {{
  *   filename: string;
+ *   lang: string;
  * }} param0
  * @returns
  */
-function createSitemapRecord({ filename }) {
+function createSitemapRecord({ filename, lang }) {
+  const slug = docsFileToSlug(filename);
+  const loc =
+    lang === 'ru' ? `https://conhos.ru/docs/${slug}` : `https://conhos.ru/en-US/docs/${slug}`;
+  const alternateHref =
+    lang === 'ru' ? `https://conhos.ru/en-US/docs/${slug}` : `https://conhos.ru/docs/${slug}`;
+  const alternateLang = lang === 'ru' ? 'en' : 'ru';
+
   return `<url>
-  <loc>https://conhos.ru/docs/${filename}</loc>
-  <xhtml:link rel="alternate" hreflang="en" href="https://conhos.ru/en-US/docs/${filename}" />
+  <loc>${loc}</loc>
+  <xhtml:link rel="alternate" hreflang="${alternateLang}" href="${alternateHref}" />
   <lastmod>${format(new Date(), 'yyyy-MM-dd')}</lastmod>
   <changefreq>weekly</changefreq>
   <priority>0.8</priority>

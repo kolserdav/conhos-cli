@@ -57,4 +57,4 @@ conhos deploy
 
 Continue studying
 
-[Hosting Node mongo <<<](./HostingNodemongo.md) | [>>> Hosting Node Adminer](./HostingNodeAdminer.md)
+[Getting started <<<](./GettingsStarted.md) | [>>> Hosting Rust](./HostingRust.md)

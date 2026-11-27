@@ -61,4 +61,4 @@ conhos deploy
 
 Continue studying
 
-[Hosting Node  <<<](./HostingNode.md) | [>>> Hosting Rust Postgres](./HostingRustPostgres.md)
+[Hosting Node <<<](./HostingNode.md) | [>>> Hosting Rust Postgres](./HostingRustPostgres.md)

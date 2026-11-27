@@ -61,4 +61,4 @@ conhos deploy
 
 Continue studying
 
-[Hosting Python postgres <<<](./HostingPythonpostgres.md) | [>>> Hosting Python Mariadb](./HostingPythonMariadb.md)
+[Hosting Python Postgres <<<](./HostingPythonPostgres.md) | [>>> Hosting Python Mariadb](./HostingPythonMariadb.md)
