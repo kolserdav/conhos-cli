@@ -14,7 +14,7 @@ services:
         type: proxy
     active: true
     command: npm run start
-    init_containers1:
+    init_containers:
       - next_builder
     version: lts
     volumes:
