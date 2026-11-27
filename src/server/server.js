@@ -100,11 +100,11 @@ export default class Server {
           this.write(res, { ...data, end: 'end' });
         };
 
-        const closeConnection = () => {
+        function closeConnection() {
           if (instance) {
             instance.console._eventEmitter.removeListener('message', handler);
           }
-        };
+        }
 
         req.on('data', (chunk) => {
           const chunkStr = chunk.toString();

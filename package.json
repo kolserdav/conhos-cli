@@ -36,6 +36,7 @@
     "filesize": "^11.0.26",
     "inquirer": "^14.2.3",
     "open": "^11.0.4",
+    "oxlint": "^1.95.0",
     "tar": "^7.5.22",
     "uuid": "^14.0.3",
     "ws": "^8.22.0",
@@ -45,11 +46,7 @@
     "@types/inquirer": "^9",
     "@types/node": "^26",
     "@types/ws": "^8",
-    "@typescript-eslint/eslint-plugin": "^8",
     "date-fns": "^3.6.0",
-    "eslint": "^8",
-    "eslint-config-prettier": "^9",
-    "eslint-plugin-prettier": "^5",
     "typescript": "^5"
   },
   "fhead": {

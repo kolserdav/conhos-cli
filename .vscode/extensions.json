@@ -1,8 +1,7 @@
 {
   "recommendations": [
-    "dbaeumer.vscode-eslint",
+    "oxc.oxc-vscode",
     "esbenp.prettier-vscode",
-    "stylelint.vscode-stylelint",
     "kolserdav.conhos-vscode"
   ]
 }

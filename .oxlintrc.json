@@ -1,0 +1,32 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "typescript", "import"],
+  "env": {
+    "node": true
+  },
+  "ignorePatterns": [
+    "node_modules",
+    "dist",
+    "examples"
+  ],
+  "rules": {
+    "eslint/no-new": "warn",
+    "eslint/prefer-destructuring": "warn",
+    "eslint/class-methods-use-this": "warn",
+    "eslint/no-await-in-loop": "warn",
+    "eslint/no-use-before-define": [
+      "error",
+      {
+        "functions": false,
+        "classes": true,
+        "variables": true,
+        "allowNamedExports": false
+      }
+    ],
+    "eslint/no-unused-vars": "warn",
+    "typescript/ban-ts-comment": "warn",
+    "typescript/no-explicit-any": "warn",
+    "typescript/no-this-alias": "warn",
+    "typescript/consistent-return": "off"
+  }
+}

@@ -1,18 +1,9 @@
 {
-  "eslint.validate": ["javascript", "typescript"],
-  "eslint.workingDirectories": ["./"],
-  "eslint.format.enable": true,
   "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": "explicit",
-    "source.fixAll.stylelint": "explicit"
+    "source.fixAll.oxc": "always"
   },
   "editor.formatOnSave": true,
-  "stylelint.enable": true,
-  "stylelint.validate": ["css", "scss"],
   "[javascript]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
-  "[scss]": {
-    "editor.defaultFormatter": "stylelint.vscode-stylelint",
-  },
+  }
 }
