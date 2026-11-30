@@ -13,8 +13,6 @@ services:
     size: pico
     active: true
     version: latest
-    depends_on:
-      - mongo0
     ports:
       - port: 8081
         public: true
