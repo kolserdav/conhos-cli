@@ -5,6 +5,8 @@
 `[Website]` Improved the appearance of the template selection screen when creating a project
 `[Website]` Updated the appearance and functionality of configuration templates
 `[CLI]` Improved link highlighting in logs
+`[Website]` Fixed a bug where events from other users/projects were displayed in projects with multiple services
+`[Website]` Removed the requirement to authorize a container registry if there is no need to add custom images
 
 **5.0.1**
 
