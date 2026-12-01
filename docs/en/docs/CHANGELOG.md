@@ -3,6 +3,8 @@
 **5.0.2-IN PROGRESS**
 
 `[Website]` Improved the appearance of the template selection screen when creating a project
+`[Website]` Updated the appearance and functionality of configuration templates
+`[CLI]` Improved link highlighting in logs
 
 **5.0.1**
 

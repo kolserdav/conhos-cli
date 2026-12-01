@@ -56,8 +56,14 @@ export function as(data) {
  * @param {any} arg
  */
 const getBrightUnderline = (arg) => {
+  const URL_REGEX = /https?:\/\/[^\s"'<>]+/g;
+  if (typeof arg === 'undefined') {
+    return undefined;
+  }
+
   let _arg = arg;
-  if (typeof arg !== 'undefined' && typeof arg === 'object') {
+
+  if (typeof arg === 'object' && arg !== null) {
     try {
       const copyArg = { ...arg };
       if (arg.token) {
@@ -66,13 +72,23 @@ const getBrightUnderline = (arg) => {
       _arg = JSON.stringify(copyArg);
     } catch (e) {
       Console.error('Failed stringify log argument', arg);
+      return chalk.white(arg);
     }
   }
-  return typeof _arg !== 'undefined'
-    ? /https?:\/\//.test(_arg)
-      ? chalk.blue(_arg)
-      : chalk.white(_arg)
-    : undefined;
+
+  const str = String(_arg);
+
+  return str.replace(URL_REGEX, (match) => {
+    // Иногда ссылка в тексте или JSON заканчивается запятой, точкой или скобкой
+    const trailingMatch = match.match(/[.,;)\]]+$/);
+    if (!trailingMatch) {
+      return chalk.blue(match);
+    }
+
+    const trailing = trailingMatch[0];
+    const cleanUrl = match.slice(0, -trailing.length);
+    return `${chalk.blue(cleanUrl)}${chalk.white(trailing)}`;
+  });
 };
 
 export const console = {
