@@ -18,7 +18,7 @@ import {
   PACKAGE_NAME,
   EXCLUDE_DEFAULT,
 } from '../utils/constants.js';
-import { computeCostService } from 'conhos-vscode/dist/lib.js';
+import { checkImage, computeCostService } from 'conhos-vscode/dist/lib.js';
 import {
   getConfigFilePath,
   getPackageName,
@@ -267,9 +267,21 @@ export default class Init extends WS {
     let ports = [];
 
     /**
-     * @type {any}
+     * @type {string
      */
-    const image = await inquirer.input('Write image', 'docker.io/node');
+    let image = '';
+
+    const getImage = async () => {
+      image = await inquirer.input('Write image', 'docker.io/node');
+      const chRes = checkImage({ value: image, key: 'service.image' });
+      if (chRes.length) {
+        this.console.error(chRes[0], image);
+        return await getImage();
+      }
+    };
+
+    await getImage();
+
     /**
      * @type {ServiceType}
      */

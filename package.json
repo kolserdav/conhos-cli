@@ -1,6 +1,6 @@
 {
   "name": "conhos",
-  "version": "5.0.4",
+  "version": "5.0.3",
   "description": "Command-line interface for the Conhos.ru Config Hosting service.",
   "type": "module",
   "repository": "https://github.com/kolserdav/conhos.git",
