@@ -267,7 +267,7 @@ export default class Init extends WS {
     let ports = [];
 
     /**
-     * @type {string
+     * @type {string}
      */
     let image = '';
 
