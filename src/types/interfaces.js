@@ -43,7 +43,7 @@ export function getEnvVariableRegex(name) {
  * @typedef {import("conhos-vscode").Volumes} Volumes
  * @typedef {import("conhos-vscode").Git} Git
  * @typedef {import("conhos-vscode").Status} Status
- * @typedef {import("conhos-vscode").ServiceTypeCommon} ServiceTypeCommon
+ * @typedef {import("conhos-vscode").ServiceType} ServiceType
  * @typedef {import("cache-changed").CacheItem} CacheItem
  */
 
@@ -219,7 +219,7 @@ export function getEnvVariableRegex(name) {
  * }} remove
  * @property {{
  *   serviceName: string;
- *   serviceType: ServiceTypeCommon;
+ *   serviceType: ServiceType;
  * }} acceptDeleteCli
  * @property {{
  *   serviceName: string;

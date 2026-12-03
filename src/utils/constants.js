@@ -20,7 +20,7 @@ const __dirname = path.dirname(__filename);
 /**
  * @typedef {import('conhos-vscode').ServiceSize} ServiceSize
  * @typedef {'rust' | 'php'} NoCommandDefault
- * @typedef {Record<import('conhos-vscode').ServiceTypeCustom, string>} CommandDefault
+ * @typedef {Record<string, string>} CommandDefault
  */
 
 const packStr = readFileSync(path.resolve(__dirname, '../../package.json')).toString();
@@ -95,7 +95,7 @@ export const COMMAND_DEFAULT = {
 };
 export const EXPLICIT_EXCLUDE = ['.git', '.vscode'];
 /**
- * @type {Record<import('conhos-vscode').ServiceTypeCustom, string[]>}
+ * @type {Record<string, string[]>}
  */
 export const EXCLUDE_DEFAULT = {
   node: ['node_modules'],

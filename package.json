@@ -31,7 +31,7 @@
     "cache-changed": "^1.3.2",
     "chalk": "^6.0.1",
     "commander": "^15.0.0",
-    "conhos-vscode": "^3.1.2",
+    "conhos-vscode": "file:../conhos-vscode",
     "dotenv": "^18.0.7",
     "filesize": "^11.0.26",
     "inquirer": "^14.2.3",
