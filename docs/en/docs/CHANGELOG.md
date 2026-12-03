@@ -2,6 +2,7 @@
 
 **5.0.2-IN PROGRESS**
 
+`[Core]` Added the ability to run any containers from public repositories
 `[Website]` Improved the appearance of the template selection screen when creating a project
 `[Website]` Updated the appearance and functionality of configuration templates
 `[CLI]` Improved link highlighting in logs
