@@ -4,9 +4,11 @@
   "description": "Command-line interface for the Conhos.ru Config Hosting service.",
   "type": "module",
   "repository": "https://github.com/kolserdav/conhos.git",
+  "types": "dist/types/interfaces.d.ts",
+  "main": "dist/types/interfaces.js",
   "files": [
     "bin",
-    "src"
+    "dist"
   ],
   "bin": {
     "conhos": "./bin/conhos"
