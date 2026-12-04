@@ -34,19 +34,14 @@ import {
 } from '../utils/lib.js';
 import Crypto from '../utils/crypto.js';
 import Inquirer from '../utils/inquirer.js';
-import { createLastStreamMessage, findVolumeByName } from 'conhos-vscode/dist/lib.js';
+import { createLastStreamMessage } from 'conhos-vscode/dist/lib.js';
 import { initSchema } from 'conhos-vscode/dist/schema.js';
 import Yaml from '../utils/yaml.js';
 import {
   PROTOCOL_CLI,
-  VOLUME_LOCAL_POSTFIX_REGEX,
-  VOLUME_LOCAL_REGEX,
-  VOLUME_REMOTE_PREFIX_REGEX,
-  VOLUME_REMOTE_REGEX,
   VOLUME_UPLOAD_MAX_SIZE,
   WEBSOCKET_ADDRESS,
 } from 'conhos-vscode/dist/constants.js';
-import { tmpdir } from 'os';
 import { CLI_COMMANDS } from '../types/interfaces.js';
 import { spawn } from 'child_process';
 
@@ -386,11 +381,10 @@ export default class WS {
     if (!skipSetProject) {
       const conf = await this.getConfig();
       if (conf) {
-        const { config, volumes } = conf;
+        const { config } = conf;
         if (config) {
           this.setProject(config.name);
           this.config = config;
-          this.volumes = volumes;
         }
       }
     }
@@ -473,7 +467,7 @@ export default class WS {
    *  withoutWarns?: boolean;
    *  withoutCheck?: boolean;
    * }} [param0={ withoutWarns: false, changeVars: true, withoutCheck: false }]
-   * @returns {Promise<{config: ConfigFile; volumes: Volumes} | null>}
+   * @returns {Promise<{config: ConfigFile;} | null>}
    */
   async getConfig(
     { withoutWarns, withoutCheck } = {
@@ -500,17 +494,10 @@ export default class WS {
       return this.exit(1);
     }
 
-    const changeRes = await this.changeConfigFileVolumes({ config, userId: this.userId });
-    if (changeRes.error) {
-      this.console.error(changeRes.error, '');
-      return this.exit(1);
-    }
     if (!this.deployData) {
       this.console.error('Deploy data is missing', 'Try again later');
       return this.exit(1);
     }
-    config = changeRes.config;
-    const volumes = changeRes.volumes || {};
 
     if (!this.withoutCheck && !withoutCheck) {
       let { syncs } = metadsl.checkSchema({
@@ -533,107 +520,7 @@ export default class WS {
       }
     }
 
-    return { config, volumes };
-  }
-
-  /**
-   *
-   * @param {{userId: string; config: ConfigFile}} param0
-   * @returns {Promise<{config: ConfigFile; error: string | null; volumes: Volumes}>}
-   */
-  async changeConfigFileVolumes({ userId, config }) {
-    const { services, volumes: volumesGlobal } = config;
-    const _config = structuredClone(config);
-    /**
-     * @type {Volumes}
-     */
-    const volumes = {};
-
-    if (!services) {
-      return { config, error: 'Serfices not found in config', volumes };
-    }
-
-    /**
-     * @type {string | null}
-     */
-    let error = null;
-    if (!userId) {
-      return {
-        config,
-        volumes,
-        error: 'User id is missing in changeVolumes',
-      };
-    }
-
-    const serviceKeys = Object.keys(services);
-
-    for (let i = 0; serviceKeys[i]; i++) {
-      if (error) {
-        break;
-      }
-      const serviceKey = serviceKeys[i];
-      const { volumes: __volumes } = services[serviceKey];
-
-      if (__volumes) {
-        _config.services[serviceKey].volumes = [];
-        volumes[serviceKey] = [];
-        for (let _i = 0; __volumes[_i]; _i++) {
-          let volume = __volumes[_i];
-          const name = volume.split(':')[0];
-          const vol = findVolumeByName({ volumes: volumesGlobal, name });
-
-          const httpM = volume.match(/^https?:\/\//);
-          if (!httpM || vol) {
-            if (vol) {
-              volumes[serviceKey].push(volume);
-            }
-            _config.services[serviceKey].volumes?.push(volume);
-            continue;
-          }
-          const http = httpM[0];
-          volume = volume.replace(http, '');
-
-          const localM = volume.match(VOLUME_LOCAL_REGEX);
-          if (!localM) {
-            error = `Volume local in service "${serviceKey}" has wrong value '${volume}'`;
-            break;
-          }
-          const local = localM[0].replace(VOLUME_LOCAL_POSTFIX_REGEX, '');
-          const filenameReg = /\/?[a-zA-Z_0-9\-\\.]+$/;
-          const filenameM = local.match(filenameReg);
-          if (!filenameM) {
-            error = `Local value of volume '${volume}' has wrong filename in service "${serviceKey}"`;
-            break;
-          }
-          const filename = filenameM[0].replace(/^\//, '');
-          const remoteM = volume.match(VOLUME_REMOTE_REGEX);
-          if (!remoteM) {
-            error = `Volume remote in service "${serviceKey}" has wrong value '${volume}'`;
-            break;
-          }
-          const remote = remoteM[0].replace(VOLUME_REMOTE_PREFIX_REGEX, '');
-
-          const file = await getFile({
-            url: `${http}${local}`,
-            maxSize: VOLUME_UPLOAD_MAX_SIZE,
-          }).catch((e) => {
-            error = e.message;
-          });
-          if (file === undefined) {
-            break;
-          }
-
-          const tmpFilePath = resolve(
-            tmpdir(),
-            `${userId}_${config.name}_${serviceKey}_${filename}`
-          );
-          writeFileSync(tmpFilePath, file);
-          _config.services[serviceKey].volumes?.push(`${tmpFilePath}:${remote}`);
-          volumes[serviceKey].push(`${http}${volume}`);
-        }
-      }
-    }
-    return { config: _config, volumes, error };
+    return { config };
   }
 
   /**

@@ -8,7 +8,6 @@
  * Copyright: kolserdav, All rights reserved (c)
  * Create Date: Fri Oct 23 2026 22:22:33 GMT+0700 (Krasnoyarsk Standard Time)
  ******************************************************************************************/
-import dotenv from 'dotenv';
 import { readFileSync } from 'fs';
 import os from 'os';
 import path from 'path';
@@ -26,7 +25,6 @@ const __dirname = path.dirname(__filename);
 const packStr = readFileSync(path.resolve(__dirname, '../../package.json')).toString();
 const pack = JSON.parse(packStr);
 
-dotenv.config();
 export const LOGIN_PAGE = process.env.LOGIN_PAGE || 'https://conhos.ru/account/sign-in';
 if (process.env.LOGIN_PAGE) {
   console.warn(

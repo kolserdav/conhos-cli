@@ -34,11 +34,8 @@ import {
   UPLOAD_CHUNK_DELIMITER,
   UPLOAD_REQUEST_TIMEOUT,
   UPLOADED_FILE_MESSAGE,
-  VOLUME_LOCAL_POSTFIX_REGEX,
-  VOLUME_LOCAL_REGEX,
 } from 'conhos-vscode/dist/constants.js';
 import Inquirer from '../utils/inquirer.js';
-import { findVolumeByName } from 'conhos-vscode/dist/lib.js';
 import {
   CLI_COMMANDS,
   ENV_VARIABLE_REGEX,
@@ -176,39 +173,35 @@ export default class Deploy extends WS {
     if (!this.config) {
       return;
     }
-    const { services, volumes: volumesGlobal } = this.config;
+    const { services } = this.config;
     const servKeys = Object.keys(services);
     for (let i = 0; servKeys[i]; i++) {
-      const key = servKeys[i];
-      if (key === serviceName) {
-        const { volumes } = services[key];
-        if (!volumes) {
+      const _key = servKeys[i];
+      if (_key === serviceName) {
+        const { configs, pwd } = services[_key];
+        if (!configs) {
           this.console.error(
             'Something went wrong',
-            'Program got signal to upload volume, but volumes is undefined',
+            'Program got signal to upload config, but configs is undefined',
             'Try again later'
           );
           break;
         }
         this.canClose = false;
 
-        for (let _i = 0; volumes[_i]; _i++) {
-          const volume = volumes[_i];
-          const name = volume.split(':')[0];
-          const vol = findVolumeByName({ volumes: volumesGlobal, name });
-          if (vol) {
-            continue;
-          }
+        for (let _i = 0; configs[_i]; _i++) {
+          const config = configs[_i];
 
-          const fileM = volume.match(VOLUME_LOCAL_REGEX);
-          if (!fileM) {
-            this.console.error(
-              `Service "${key}" has wrong volume "${volume}"`,
-              `It doesn't match to regexp ${VOLUME_LOCAL_REGEX}`
-            );
+          const key = `services.${_key}.configs.${i}`;
+
+          const parts = config.split(':');
+
+          const filePath = resolve(CWD, pwd || '', parts[0]);
+          if (!existsSync(filePath)) {
+            this.console.error(`property "${key}" is wrong, file not found`, filePath);
+            this.exit(1);
             continue;
           }
-          const filePath = fileM[0].replace(VOLUME_LOCAL_POSTFIX_REGEX, '');
           const file = basename(filePath);
           const url = `${_url}/${file}`;
           const { message, status } = await this.uploadFileRequest({
@@ -222,7 +215,7 @@ export default class Deploy extends WS {
           stdoutWriteStart('');
           console[status](message, serviceName, url);
           if (status === 'error') {
-            this.console.warn(`Failed to upload volume for service "${key}"`, filePath);
+            this.console.warn(`Failed to upload config for"${key}"`, filePath);
             return this.exit(1);
           }
         }

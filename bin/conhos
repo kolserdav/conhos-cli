@@ -1,4 +1,6 @@
 #! /usr/bin/env node
+import { config } from 'dotenv';
+config();
 
 const IS_DEV = process.env.NODE_ENV === 'development';
 
