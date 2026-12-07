@@ -141,9 +141,6 @@ export default class Deploy extends WS {
         case 'deployGitCli':
           this.gitCli(rawMessage);
           break;
-        case 'deployPrepareVolumeUploadCli':
-          this.prepareVolumeUpload(rawMessage);
-          break;
         case 'deployProgressCli':
           this.progress(rawMessage);
           break;
@@ -162,65 +159,6 @@ export default class Deploy extends WS {
       this.console.warn(`${CLOUD_LOG_PREFIX} ${msg}`, '');
     } else {
       stdoutWriteStart(msg.replaceAll(/\n/g, ''));
-    }
-  }
-
-  /**
-   * @private
-   * @param {WSMessageCli<'deployPrepareVolumeUploadCli'>} msg
-   */
-  async prepareVolumeUpload({ data: { url: _url, serviceName } }) {
-    if (!this.config) {
-      return;
-    }
-    const { services } = this.config;
-    const servKeys = Object.keys(services);
-    for (let i = 0; servKeys[i]; i++) {
-      const _key = servKeys[i];
-      if (_key === serviceName) {
-        const { configs, pwd } = services[_key];
-        if (!configs) {
-          this.console.error(
-            'Something went wrong',
-            'Program got signal to upload config, but configs is undefined',
-            'Try again later'
-          );
-          break;
-        }
-        this.canClose = false;
-
-        for (let _i = 0; configs[_i]; _i++) {
-          const config = configs[_i];
-
-          const key = `services.${_key}.configs.${i}`;
-
-          const parts = config.split(':');
-
-          const filePath = resolve(CWD, pwd || '', parts[0]);
-          if (!existsSync(filePath)) {
-            this.console.error(`property "${key}" is wrong, file not found`, filePath);
-            this.exit(1);
-            continue;
-          }
-          const file = basename(filePath);
-          const url = `${_url}/${file}`;
-          const { message, status } = await this.uploadFileRequest({
-            filePath,
-            url,
-            service: serviceName,
-            fileName: file,
-            connId: this.connId,
-            tarball: false,
-          });
-          stdoutWriteStart('');
-          console[status](message, serviceName, url);
-          if (status === 'error') {
-            this.console.warn(`Failed to upload config for"${key}"`, filePath);
-            return this.exit(1);
-          }
-        }
-        this.canClose = true;
-      }
     }
   }
 

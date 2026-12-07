@@ -145,10 +145,6 @@ export function getEnvVariableRegex(name) {
  *   runInNode?: string;
  * }} prepareDeployServer
  * @property {{
- *   url: string;
- *   serviceName: string;
- * }} deployPrepareVolumeUploadCli
- * @property {{
  *   exclude: string[] | undefined;
  *   pwd: string;
  *   service: string;

@@ -64,12 +64,6 @@ export default class Init extends WS {
 
   /**
    * @private
-   * @type {ConfigFile['server']}
-   */
-  server;
-
-  /**
-   * @private
    */
   overwrite = false;
 
@@ -162,7 +156,6 @@ export default class Init extends WS {
           }
           if (this.config) {
             this.config.name = this.project;
-            this.server = this.config.server;
           }
           await this.handleDeployData(rawMessage);
           break;
@@ -352,7 +345,6 @@ export default class Init extends WS {
 
     this.writeConfigFile({
       name: this.project,
-      server: this.server,
       services: this.services,
     });
 
@@ -452,7 +444,7 @@ export default class Init extends WS {
         packageName: PACKAGE_NAME,
         message: '',
         data: {
-          nodeName: this.config?.server?.node_name,
+          nodeName: undefined,
         },
         status: 'info',
         userId: this.userId,
@@ -502,7 +494,7 @@ export default class Init extends WS {
       packageName: PACKAGE_NAME,
       message: '',
       data: {
-        nodeName: this.config?.server?.node_name,
+        nodeName: undefined,
       },
       status: 'info',
       userId: this.userId,
