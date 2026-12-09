@@ -4,4 +4,10 @@ config();
 
 const IS_DEV = process.env.NODE_ENV === 'development';
 
-import(IS_DEV ? '../src/index.js' : '../dist/index.js');
+const path = IS_DEV ? '../src/index.js' : '../dist/index.js';
+
+if (IS_DEV) {
+  console.warn(`warning: "NODE_ENV" is 'development' use non production path ${path}`);
+}
+
+import(path);
