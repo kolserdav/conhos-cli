@@ -1,6 +1,6 @@
 # List of changes
 
-**5.0.2-IN PROGRESS**
+**6.0.0-12.12.2026**
 
 `[Core]` Added the ability to run any containers from public repositories
 `[Website]` Improved the appearance of the template selection screen when creating a project
@@ -9,8 +9,10 @@
 `[Website]` Fixed a bug where events from other users/projects were displayed in projects with multiple services
 `[Website]` Removed the requirement to authorize a container registry if there is no need to add custom images
 `[Core]` Fixed a bug where removing a service from a project sometimes did not work on the first attempt
+`[Core, Extension, CLI]` Fixed `volumes` management logic
+`[Core, Extension, CLI]` Modified `configs` addition logic
 
-**5.0.1**
+**5.0.1-01.12.2026**
 
 - `[Core]` Fixed a bug where disk space usage statistics were calculated incorrectly
 - `[Website]` Fixed a bug with the 'Update statistics' button on the Service page

@@ -17,8 +17,6 @@ services:
     active: true # Сервис запущен
     pwd: examples/postgres # Путь до рабочей папки (файлы и папки из этого пути будут загружены в облако)
     configs: # [ОПЦИОНАЛЬНО] Загрузка дополнительных файлов в контейнер
-      - https://raw.githubusercontent.com/kolserdav/conhos-cli/master/examples/php/install-extensions.sh:install-extensions.sh
-      # Загрузка локального файла
       - local.txt:/path
     entrypoint: ['install-extensions.sh'] # [ОПЦИОНАЛЬНО] Скрипты запускаемые при создании контейнера
     exclude: # [ОПЦИОНАЛЬНО] Файлы и папки исключения (путь относительно корня "pwd")
@@ -35,10 +33,6 @@ services:
         delay: 3s # [ОПЦИОНАЛЬНО] Задержка после обновления реплики перед обновлением следующей
     environment: # [ОПЦИОНАЛЬНО] Переменные окружения
       - PORT=3000
-# Локальные тома
-volumes:
-  localVolume:
-    name: local
 ```
 
 ## Поля файла конфигурации верхнего уровня [![якорь](https://conhos.ru/images/icons/link.svg)](#top-level-props)
@@ -52,27 +46,6 @@ name: my-awesome-project
 ```
 
 **Вам строго необходимо следить за уникальностью этого поля между разными проектами, иначе один ваш проект перезапишет другой проект в облаке.**
-
-### Локальные тома [![якорь](https://conhos.ru/images/icons/link.svg)](#volumes)
-
-Локальные тома служат для сохранения файлов между перезапусками сервиса, а также для доступа к файлам сервиса из другого сервиса.
-
-```yml
-volumes:
-  key:
-    name: 'name'
-```
-
-После создания локального тома в `volumes` необходимо также добавить данный том в `service.volumes` например:
-
-```yml
-services:
-  node:
-    volumes:
-      # Указываем имя тома и путь
-      - name:/path
-    ...
-```
 
 ### Сервисы [![якорь](https://conhos.ru/images/icons/link.svg)](#services)
 
@@ -96,19 +69,10 @@ services:
 От этого зависит образ операционной системы и перечень установленных зависимостей сервиса
 
 ```yml
-image: node
+image: docker.io/node:latest
 ```
 
-Поддерживаемые типы сервисов: _'node' | 'rust' | 'golang' | 'php' | 'ruby' | 'python' | 'redis' | 'postgres' | 'mysql' | 'mariadb' | 'mongo' | 'rabbitmq' | 'mongo_express' | 'adminer' | 'phpmyadmin' | 'custom'_
-
-#### Собрать образ из Dockerfile [![якорь](https://conhos.ru/images/icons/link.svg)](#service-custom-image)
-
-> Для использования данной опции необходимо предварительно собрать кастомный образ с помощью команды `conhos registry build -n my-image`
-
-```yml
-image: custom # Обязательно такое значение для использования customImage
-customImage: my-image:latest # Название и тег кастомного образа
-```
+Поддерживаемые реестры образов: 'docker.io' | 'conhos.ru'
 
 ### Размер сервиса [![якорь](https://conhos.ru/images/icons/link.svg)](#service-size)
 
@@ -128,14 +92,6 @@ size: mili
 
 ```yml
 active: true
-```
-
-### Версия сервиса [![якорь](https://conhos.ru/images/icons/link.svg)](#service-version)
-
-Версия сервиса взятая с оффициального DockerHub репозитория. Например для Node.js будет валидной один из поддерживаемых в нстоящее время тегов https://hub.docker.com/_/node
-
-```yml
-version: latest
 ```
 
 ### Перезапуск сервиса [![якорь](https://conhos.ru/images/icons/link.svg)](#service-restart)
@@ -302,7 +258,7 @@ exclude:
   - some/nested
 ```
 
-### Подключение тома [![якорь](https://conhos.ru/images/icons/link.svg)](#service-volumes)
+### Подключение конфига [![якорь](https://conhos.ru/images/icons/link.svg)](#service-configs)
 
 Для перезаписи конфигурационных файлов внутри контейнера:
 
@@ -310,12 +266,29 @@ exclude:
 
 ```yml
 # Опционально
-volumes:
-  # - [абсолютный или относительный путь до файла или ссылка для скачивания]:[абсолютный путь до файла внутри контейнера]
+configs:
+  # - <относительный от pwd путь до файла>:<абсолютный путь до файла внутри контейнера>
   - examples/mysql/config/my.cf:/etc/mysql/conf.d/custom.cnf
 ```
 
-> Для подключения тома к хост системе, чтобы сохранить файлы между изменениями в контейнере воспользуйтесь механизмом [локальных томов](#volumes)
+> Для подключения тома к хост системе, чтобы сохранить файлы между изменениями в контейнере воспользуйтесь механизмом [томов сервисов](#service-volumes)
+
+### Подключение томов [![якорь](https://conhos.ru/images/icons/link.svg)](#service-volumes)
+
+Для монтирования папок из контейнера на постоянный диск, для сохраниения состояния между перезапусками контейнера:
+
+> Данный способ подходит только для монтирования папок, если нужно монтировать отдельный файл, то можно воспользоваться механизмом [внедрения конфигурации](#service-configs)
+
+```yml
+# Опционально
+volumes:
+  # - <название папки>:<абсолютный путь до папки внутри контейнера>
+  - mysql:/var/lib/mysql
+  # - <название сервиса><название папки>:<абсолютный путь до папки внутри контейнера>
+  - mysql0:mysql:/var/lib/mysql
+```
+
+> Ссылка на внешний том `mysql0:mysql:/var/lib/mysql` используется для доступа к одним и тем же файлам разными сервисами одногопроекта
 
 ### Запуск скрипта при старте контейнера [![якорь](https://conhos.ru/images/icons/link.svg)](#entrypoint)
 

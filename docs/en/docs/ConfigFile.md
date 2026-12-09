@@ -15,11 +15,8 @@ services:
   image: node # Node.js runtime
   size: mili # Service size (affects price)
   active: true # Service started
-  version: latest # Container version
   pwd: examples/postgres # Path to the working folder (files and folders from this path will be uploaded to the cloud)
-  volumes: # [OPTIONAL] Upload additional files to the container
-    - https://raw.githubusercontent.com/kolserdav/conhos-cli/master/examples/php/install-extensions.sh:install-extensions.sh
-    # Mount local volume
+  configs: # [OPTIONAL] Upload additional files to the container
     - local:/path
   entrypoint: ['install-extensions.sh'] # [OPTIONAL] Scripts to run when creating the container
   exclude: # [OPTIONAL] Exclude files and folders (path relative to root "pwd")
@@ -36,10 +33,6 @@ services:
       delay: 3s # [OPTIONAL] Delay after updating a replica before updating the next one
   environment: # [OPTIONAL] Environment variables
     - PORT=3000
-# Local volumes
-volumes:
-  localVolume:
-    name: local
 ```
 
 ## Top level configuration file fields [![anchor](https://conhos.ru/images/icons/link.svg)](#top-level-props)
@@ -50,26 +43,6 @@ Cloud Project ID
 
 ```yml
 name: my-awesome-project
-```
-
-### Local volumes [![anchor](https://conhos.ru/images/icons/link.svg)](#volumes)
-
-Local volumes are used to save files between service restarts, as well as to access service files from another service.
-
-```yml
-volumes:
-  key:
-    name: 'name'
-```
-
-After creating a local volume in `volumes`, you must also add this volume to `service.volumes`, for example:
-
-```yml
-services:
-  node:
-    volumes:
-      # Specify the volume name and path
-      - name:/path
 ```
 
 **You strictly need to ensure that this field is unique between different projects, otherwise one of your projects will overwrite another project in the cloud.**
@@ -96,19 +69,10 @@ The top-level field **services** must have a root field with an arbitrary unique
 The image of the operating system and the list of installed service dependencies depend on this
 
 ```yml
-image: node
+image: docker.io/node:latest
 ```
 
-Supported service types: _'node' | 'rust' | 'golang' | 'php' | 'ruby' | 'python' | 'redis' | 'postgres' | 'mysql' | 'mariadb' | 'mongo' | 'rabbitmq' | 'mongo_express' | 'adminer' | 'phpmyadmin' | 'custom'_
-
-#### Build image from Dockerfile [![anchor](https://conhos.ru/images/icons/link.svg)](#service-custom-image)
-
-> To use this option, you must first build a custom image using the command `conhos registry build -n my-image`
-
-```yml
-image: custom # This value is required to use customImage
-customImage: my-image:latest # Name and tag of the custom image
-```
+Supported image registries: 'docker.io' | 'conhos.ru'
 
 ### Service size [![anchor](https://conhos.ru/images/icons/link.svg)](#service-size)
 
@@ -128,14 +92,6 @@ For a service to be added or updated, you must specify **true**. If **false** is
 
 ```yml
 active: true
-```
-
-### Service version [![anchor](https://conhos.ru/images/icons/link.svg)](#service-version)
-
-Service version taken from the official DockerHub repository. For example, for Node.js one of the currently supported tags https://hub.docker.com/_/node will be valid
-
-```yml
-version: latest
 ```
 
 ### Restart service [![anchor](https://conhos.ru/images/icons/link.svg)](#service-restart)
@@ -303,7 +259,7 @@ exclude:
   - some/nested
 ```
 
-### Connecting a volume [![anchor](https://conhos.ru/images/icons/link.svg)](#service-volumes)
+### Connecting a config [![anchor](https://conhos.ru/images/icons/link.svg)](#service-configs)
 
 To overwrite configuration files inside the container:
 
@@ -311,12 +267,29 @@ To overwrite configuration files inside the container:
 
 ```yml
 # Optional
-volumes:
-  # - [absolute or relative path to the file or download link]:[absolute path to the file inside the container]
+configs:
+  # - <relative from pwd path to the file>:<absolute path to the file inside the container>
   - examples/mysql/config/my.cf:/etc/mysql/conf.d/custom.cnf
 ```
 
-> To connect a volume to the host system, use the [local volumes](#volumes) mechanism to save files between changes in the container
+> To connect a volume to the host system, use the [service volumes](#service-volumes) mechanism to save files between changes in the container
+
+### Attaching Volumes [![anchor](https://conhos.ru/images/icons/link.svg)](#service-volumes)
+
+To mount directories from a container onto persistent storage—ensuring data persists across container restarts—use the following method:
+
+> This approach is intended for mounting directories. If you need to mount an individual file, you can use the [configuration injection](#service-configs) mechanism instead.
+
+```yml
+# Optional
+volumes:
+  # - <directory name>:<absolute path to the directory inside the container>
+  - mysql:/var/lib/mysql
+  # - <service name>:<directory name>:<absolute path to the directory inside the container>
+  - mysql0:mysql:/var/lib/mysql
+```
+
+> The external volume reference `mysql0:mysql:/var/lib/mysql` allows different services within the same project to access the same set of files.
 
 ### Running a script when starting a container [![anchor](https://conhos.ru/images/icons/link.svg)](#entrypoint)
 
