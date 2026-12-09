@@ -85,6 +85,14 @@ image: docker.io/node:latest
 
 Supported image registries: 'docker.io' | 'conhos.ru'
 
+### Custom container [![anchor](https://conhos.ru/images/icons/link.svg)](#service-custom-image)
+
+```yml
+image: conhos.ru/my-image:latest
+```
+
+> To use this option, you must first build a custom image and push it to our registry using the command `conhos registry build -n my-image`
+
 ### Service size [![anchor](https://conhos.ru/images/icons/link.svg)](#service-size)
 
 The allocation of cloud server resources for the operation of a specific service depends on this
@@ -138,8 +146,6 @@ deploy:
 ### Replicas [![anchor](https://conhos.ru/images/icons/link.svg)](#service-deploy-replicas)
 
 The number of service instances (containers) that will respond via the load balancer.
-
-> This parameter is only valid for executable services and for [custom container](#service-custom-image)
 
 ```yml
 deploy:

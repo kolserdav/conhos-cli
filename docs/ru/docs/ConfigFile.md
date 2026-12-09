@@ -85,6 +85,14 @@ image: docker.io/node:latest
 
 Поддерживаемые реестры образов: 'docker.io' | 'conhos.ru'
 
+### Кастомный контейнер [![anchor](https://conhos.ru/images/icons/link.svg)](#service-custom-image)
+
+```yml
+image: conhos.ru/my-image:latest
+```
+
+> Для использования данной опции необходимо предварительно собрать кастомный образ и загрузить его в наш реестр с помощью команды `conhos registry build -n my-image`
+
 ### Размер сервиса [![якорь](https://conhos.ru/images/icons/link.svg)](#service-size)
 
 От этого зависит выделение ресуров облачного сервера для работы конкретного сервиса
@@ -138,8 +146,6 @@ deploy:
 ### Реплики [![якорь](https://conhos.ru/images/icons/link.svg)](#service-deploy-replicas)
 
 Количество экземпляров (контейнеров) сервиса, которые будут отвечать через балансировщик нагрузки.
-
-> Данный параметр допустим только для исполняемых сервисов и для [кастомного контейнера](#service-custom-image)
 
 ```yml
 deploy:
