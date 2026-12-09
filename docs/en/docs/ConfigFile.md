@@ -12,7 +12,7 @@ The project configuration file is a mandatory file that is used to configure the
 name: name-of-project # Project name
 services:
   node1:
-  image: node # Node.js runtime
+  image: docker.io/node:latest # Node.js runtime
   size: mili # Service size (affects price)
   active: true # Service started
   pwd: examples/postgres # Path to the working folder (files and folders from this path will be uploaded to the cloud)
@@ -23,11 +23,22 @@ services:
     - tmp
     - node_modules
   command: npm i && npm run start # Command to start the container
+  init_containers: # [OPTIONAL] Services that must start before this service
+    - builder
+  volumes: # [OPTIONAL] Persistent volumes
+    - mysql:/var/lib/mysql
+  git: # [OPTIONAL] Download files from Git
+    url: https://github.com/user/repository.git
+    branch: master
+  domains: # [OPTIONAL] Custom domains
+    '3000': example.ru
   ports: # [OPTIONAL] List of external ports
     - port: 3000
       type: proxy
   deploy: # [OPTIONAL] Deployment options
     replicas: 2 # [OPTIONAL] Number of replicas (each replica is billed as a separate unit)
+    storage: 1.0 # [OPTIONAL] Additional disk space in GB
+    restart: always # [OPTIONAL] Restart policy for deploy
     update_config: # [OPTIONAL] Update options
       parallelism: 1 # [OPTIONAL] Number of simultaneously updated replicas
       delay: 3s # [OPTIONAL] Delay after updating a replica before updating the next one
@@ -92,23 +103,6 @@ For a service to be added or updated, you must specify **true**. If **false** is
 
 ```yml
 active: true
-```
-
-### Restart service [![anchor](https://conhos.ru/images/icons/link.svg)](#service-restart)
-
-Sets the automatic service restart policy.
-
-#### Possible values:
-
-- `always` [Default] - Restarts on crash and on `deploy` command if there were changes in `pwd` files
-- `on-failure` - Restarts only on crash
-  > This value is preferable for services that do not need to be restarted when files change, such as those running on `php-fpm`.
-- `no` - never restarts (temporary service)
-  > This value is preferable for temporary services. Which can be used, for example, together with [init_containers](#init-containers), to build a project in a more powerful service.
-
-```yml
-# Optional
-restart: always
 ```
 
 ### Starting command [![anchor](https://conhos.ru/images/icons/link.svg)](#service-command)
@@ -189,6 +183,24 @@ deploy:
   # Optional
   update_config:
     delay: 3s
+```
+
+### Restart service [![anchor](https://conhos.ru/images/icons/link.svg)](#service-restart)
+
+Sets the automatic service restart policy.
+
+#### Possible values:
+
+- `always` [Default] - Restarts on crash and on `deploy` command if there were changes in `pwd` files
+- `on-failure` - Restarts only on crash
+  > This value is preferable for services that do not need to be restarted when files change, such as those running on `php-fpm`.
+- `no` - never restarts (temporary service)
+  > This value is preferable for temporary services. Which can be used, for example, together with [init_containers](#init-containers), to build a project in a more powerful service.
+
+```yml
+# Optional
+deploy:
+  restart: always
 ```
 
 ### Environment Variables [![anchor](https://conhos.ru/images/icons/link.svg)](#service-environment)
