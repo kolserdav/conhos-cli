@@ -1,21 +1,17 @@
 name: pgadmin
 services:
   postgres0:
-    image: postgres
+    image: docker.io/postgres
     size: mili
     active: true
-    version: latest
     environment:
       - POSTGRES_USER=user
       - POSTGRES_PASSWORD=pass
       - POSTGRES_DB=db_name
   pgadmin1:
-    image: pgadmin
+    image: docker.io/pgadmin
     size: micro
     active: true
-    version: latest
     environment:
       - PGADMIN_DEFAULT_EMAIL=user@uyem.ru
       - PGADMIN_DEFAULT_PASSWORD=pass
-    depends_on:
-      - postgres0

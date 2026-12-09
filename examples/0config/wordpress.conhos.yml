@@ -1,10 +1,9 @@
 name: wordpress
 services:
   php1:
-    image: php
+    image: docker.io/8.4-rc-fpm-bookworm
     size: nano
     active: true
-    version: 8.4-rc-fpm-bookworm
     pwd: ./
     restart: on-failure
     git:
@@ -15,8 +14,6 @@ services:
       - ./entrypoint/install-extensions.sh
       - ./entrypoint/chown.sh
     command: php-fpm
-    depends_on:
-      - mariadb0
     ports:
       - port: 9000
         public: true
@@ -25,10 +22,9 @@ services:
     environment:
       - PORT=9000
   mariadb0:
-    image: mariadb
+    image: docker.io/mariadb
     size: micro
     active: true
-    version: latest
     environment:
       - MARIADB_ROOT_PASSWORD=pass
       - MARIADB_USER=user

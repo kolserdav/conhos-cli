@@ -1,8 +1,7 @@
 name: ruby
 services:
   ruby0:
-    image: ruby
-    version: latest
+    image: docker.io/ruby
     size: nano
     active: true
     git:

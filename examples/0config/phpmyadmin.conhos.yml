@@ -2,16 +2,14 @@ name: phpmyadmin
 services:
   mysql0:
     size: mili
-    image: mysql
+    image: docker.io/mysql
     ports:
       - port: 3306
         type: proxy
         public: false
     active: true
-    volume: /var/lib/mysql
-    version: latest
     volumes:
-      - https://raw.githubusercontent.com/kolserdav/conhos-cli/master/examples/mysql/config/my.cnf:/etc/mysql/conf.d/my.cnf
+      - mysql:/var/lib/mysql
     environment:
       - MYSQL_ROOT_PASSWORD=pass
       - MYSQL_USER=user
@@ -19,7 +17,7 @@ services:
       - MYSQL_DATABASE=db_name
   phpmyadmin0:
     size: pico
-    image: phpmyadmin
+    image: docker.io/phpmyadmin
     ports:
       - port: 80
         type: proxy
@@ -27,7 +25,6 @@ services:
         rewrite: /$2
         location: /das(/|$)(.*) # Run in subPath
     active: true
-    version: latest
     environment:
       - PMA_HOST=service-phpmyadmin-mysql0
       - PMA_PORT=3306

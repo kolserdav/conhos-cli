@@ -7,7 +7,7 @@ services:
       untracked: checkout
     pwd: ./
     size: nano
-    image: node
+    image: docker.io/node:lts
     ports:
       - port: 3000
         public: true
@@ -16,13 +16,11 @@ services:
     command: npm run start
     init_containers:
       - next_builder
-    version: lts
     volumes:
       - build:/home/app/.next
       - vendor:/home/app/node_modules
   next_builder:
-    image: node
-    version: lts
+    image: docker.io/node
     active: true
     size: deci
     restart: no
@@ -33,10 +31,5 @@ services:
     pwd: ./
     command: npm i && npm run build
     volumes:
-      - build:/home/app/.next
-      - vendor:/home/app/node_modules
-volumes:
-  build:
-    name: build
-  vendor:
-    name: vendor
+      - next:build:/home/app/.next
+      - next:vendor:/home/app/node_modules
