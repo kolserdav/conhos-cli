@@ -1,3 +1,7 @@
 #! /usr/bin/env node
+import { config } from 'dotenv';
+config();
 
-import '../src/index.js';
+const IS_DEV = process.env.NODE_ENV === 'development';
+
+import(IS_DEV ? '../src/index.js' : '../dist/index.js');

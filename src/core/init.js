@@ -18,11 +18,10 @@ import {
   PACKAGE_NAME,
   EXCLUDE_DEFAULT,
 } from '../utils/constants.js';
-import { computeCostService } from 'conhos-vscode/dist/lib.js';
+import { checkImage, computeCostService } from 'conhos-vscode/dist/lib.js';
 import {
   getConfigFilePath,
   getPackageName,
-  getRustCommandDefault,
   filterUnique,
   getPHPCommandDefault,
   as,
@@ -39,7 +38,6 @@ import { CLI_COMMANDS } from '../types/interfaces.js';
  * @typedef {import('conhos-vscode').ConfigFile} ConfigFile
  * @typedef {import('../connectors/ws.js').Session} Session
  * @typedef {import('conhos-vscode').ServiceType} ServiceType
- * @typedef {import('conhos-vscode').ServiceTypeCustom} ServiceTypeCustom
  * @typedef {import('conhos-vscode').PortType} PortType
  * @typedef {import('conhos-vscode').ServiceSize} ServiceSize
  */
@@ -63,12 +61,6 @@ export default class Init extends WS {
    * @type {ConfigFile['services']}
    */
   services;
-
-  /**
-   * @private
-   * @type {ConfigFile['server']}
-   */
-  server;
 
   /**
    * @private
@@ -98,11 +90,6 @@ export default class Init extends WS {
    * @type {string}
    */
   project = getPackageName();
-
-  /**
-   * @type {ConfigFile['volumes']}
-   */
-  localVolumes = undefined;
 
   /**
    * @param {Options} options
@@ -169,8 +156,6 @@ export default class Init extends WS {
           }
           if (this.config) {
             this.config.name = this.project;
-            this.server = this.config.server;
-            this.localVolumes = this.config.volumes;
           }
           await this.handleDeployData(rawMessage);
           break;
@@ -219,22 +204,6 @@ export default class Init extends WS {
 
   /**
    * @private
-   * @param {ServiceType} service
-   * @param {WSMessageDataCli['deployData']['services']} services
-   */
-  getService(service, services) {
-    const res = services.find((item) => item.type === service);
-    if (!res) {
-      this.console.error('Failed to find service from the list', {
-        search: service,
-        allowed: services.map((item) => item.type),
-      });
-    }
-    return res;
-  }
-
-  /**
-   * @private
    * @param {WSMessageCli<'deployData'>} param0
    */
   async handleDeployData(param0) {
@@ -243,7 +212,6 @@ export default class Init extends WS {
         sizes,
         baseCost,
         baseValue,
-        services,
         baseStorageCostHour,
         baseCostPerPod,
         baseShiftPriceCoeff,
@@ -267,14 +235,12 @@ export default class Init extends WS {
             active: true,
             pwd: 'examples/hello-world',
             exclude: EXCLUDE_DEFAULT.node,
-            version: this.getService('node', services)?.tags[0] || 'latest',
             size: /** @type {typeof as<ServiceSize>} */ (as)(sizes[SIZE_INDEX_DEFAULT].name),
             command: COMMAND_DEFAULT.node,
             ports: [PORT_DEFAULT],
             environment: [`PORT=${PORT_DEFAULT.port}`],
           },
         },
-        volumes: undefined,
       });
 
       this.console.info('Project successfully initialized', this.configFile);
@@ -287,23 +253,25 @@ export default class Init extends WS {
     let ports = [];
 
     /**
-     * @type {any}
+     * @type {string}
      */
-    const _service = await inquirer.list(
-      'Select service',
-      services.map((item) => `${item.type} (${item.name})`),
-      0
-    );
+    let image = '';
+
+    const getImage = async () => {
+      image = await inquirer.input('Write image', 'docker.io/node');
+      const chRes = checkImage({ value: image, key: 'service.image' });
+      if (chRes.length) {
+        this.console.error(chRes[0], image);
+        return await getImage();
+      }
+    };
+
+    await getImage();
+
     /**
      * @type {ServiceType}
      */
-    const service = _service;
 
-    const serv = this.getService(service, services);
-    if (!serv) {
-      this.console.error('Unexpected error. Service is temporarily unavailable.', '');
-      return this.exit(1);
-    }
     const size = await inquirer.list(
       'Select size of service',
       sizes.map((item) =>
@@ -319,29 +287,8 @@ export default class Init extends WS {
       SIZE_INDEX_DEFAULT
     );
 
-    let fpm = service === 'php';
-    /**
-     * @type {string | undefined }
-     */
-    let customImage = undefined;
-    /**
-     * @type {string | undefined }
-     */
-    let version = undefined;
-    if (service !== 'custom') {
-      version =
-        serv.tags.length === 0
-          ? await inquirer.input(`Set ${serv.name} version from ${serv.hub}/tags`, 'latest')
-          : await inquirer.list(
-              `Select ${serv.name} version`,
-              serv.tags.map((item) => item.toString()),
-              serv.tags.length,
-              true
-            );
-      fpm = /fpm/.test(version);
-    } else {
-      customImage = await inquirer.input('Set custom image', 'my-image:latest');
-    }
+    const parts = image.split('/');
+    let fpm = parts[1] === 'php' || parts[2] === 'php';
 
     /**
      * @type {ConfigFile['services'][0]['exclude']}
@@ -349,55 +296,45 @@ export default class Init extends WS {
     let exclude;
     // Group services
     ports = await this.getPorts(fpm);
-    exclude = (EXCLUDE_DEFAULT[/** @type {typeof as<ServiceTypeCustom>} */ (as)(service)] || [])
+    exclude = (EXCLUDE_DEFAULT[/** @type {typeof as<ServiceType>} */ (as)(image)] || [])
       .concat(exclude || [])
       .filter(filterUnique);
 
     const firstPort = (ports || [])[0]?.port;
 
     const GET_SERVICE_MESSAGE = 'Specify service start command';
-    // Switch services
-    switch (service) {
-      case 'node':
-        command = await inquirer.input(GET_SERVICE_MESSAGE, COMMAND_DEFAULT.node);
-        break;
-      case 'rust':
-        command = await inquirer.input(GET_SERVICE_MESSAGE, getRustCommandDefault(packageName));
-        break;
-      case 'python':
-        command = await inquirer.input(GET_SERVICE_MESSAGE, COMMAND_DEFAULT.python);
-        break;
-      case 'golang':
-        command = await inquirer.input(GET_SERVICE_MESSAGE, COMMAND_DEFAULT.golang);
-        break;
-      case 'php':
+
+    const part1 = parts[1];
+    const part2 = parts[2];
+
+    const phpDef = getPHPCommandDefault(
+      firstPort !== undefined ? firstPort : fpm ? 9000 : PORT_DEFAULT.port,
+      fpm
+    );
+    if (part1) {
+      if (COMMAND_DEFAULT[part1]) {
         command = await inquirer.input(
           GET_SERVICE_MESSAGE,
-          getPHPCommandDefault(
-            firstPort !== undefined ? firstPort : fpm ? 9000 : PORT_DEFAULT.port,
-            fpm
-          )
+          part1 === 'php' ? phpDef : COMMAND_DEFAULT[part1]
         );
-        break;
-      case 'ruby':
-        command = await inquirer.input(GET_SERVICE_MESSAGE, COMMAND_DEFAULT.ruby);
-        break;
-      case 'custom':
-        command = await inquirer.input(GET_SERVICE_MESSAGE, COMMAND_DEFAULT.custom);
-        break;
-      default:
-        this.console.log('Default case in create service command', service);
+      }
+    }
+    if (part2 && !COMMAND_DEFAULT[part1]) {
+      if (COMMAND_DEFAULT[part2]) {
+        command = await inquirer.input(
+          GET_SERVICE_MESSAGE,
+          part2 === 'php' ? phpDef : COMMAND_DEFAULT[part2]
+        );
+      }
     }
 
     const environment = (ports || []).map(
       (item, index) => `PORT${index === 0 ? '' : index}=${item.port}`
     );
-    this.services[this.getServiceName(service)] = {
-      image: service,
+    this.services[this.getServiceName(image)] = {
+      image,
       size: /** @type {typeof as<ServiceSize>} */ (as)(size),
       active: true,
-      customImage,
-      version,
       pwd: undefined,
       exclude,
       command,
@@ -408,9 +345,7 @@ export default class Init extends WS {
 
     this.writeConfigFile({
       name: this.project,
-      server: this.server,
       services: this.services,
-      volumes: this.localVolumes,
     });
 
     const addAnother = await inquirer.confirm('Do you want to add another service?', false);
@@ -509,7 +444,7 @@ export default class Init extends WS {
         packageName: PACKAGE_NAME,
         message: '',
         data: {
-          nodeName: this.config?.server?.node_name,
+          nodeName: undefined,
         },
         status: 'info',
         userId: this.userId,
@@ -559,7 +494,7 @@ export default class Init extends WS {
       packageName: PACKAGE_NAME,
       message: '',
       data: {
-        nodeName: this.config?.server?.node_name,
+        nodeName: undefined,
       },
       status: 'info',
       userId: this.userId,

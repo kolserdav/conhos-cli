@@ -15,12 +15,11 @@ services:
     image: node # Среда исполнения Node.js
     size: mili # Размер сервиса (влияет на цену)
     active: true # Сервис запущен
-    version: latest # Версия контейнера
     pwd: examples/postgres # Путь до рабочей папки (файлы и папки из этого пути будут загружены в облако)
-    volumes: # [ОПЦИОНАЛЬНО] Загрузка дополнительных файлов в контейнер
+    configs: # [ОПЦИОНАЛЬНО] Загрузка дополнительных файлов в контейнер
       - https://raw.githubusercontent.com/kolserdav/conhos-cli/master/examples/php/install-extensions.sh:install-extensions.sh
-      # Подключение локальномо тома
-      - local:/path
+      # Загрузка локального файла
+      - local.txt:/path
     entrypoint: ['install-extensions.sh'] # [ОПЦИОНАЛЬНО] Скрипты запускаемые при создании контейнера
     exclude: # [ОПЦИОНАЛЬНО] Файлы и папки исключения (путь относительно корня "pwd")
       - tmp

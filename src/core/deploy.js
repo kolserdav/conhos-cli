@@ -15,14 +15,7 @@ import CacheChanged from 'cache-changed';
 import { createReadStream, existsSync, mkdirSync, rmSync, stat } from 'fs';
 import { basename, normalize, resolve } from 'path';
 import WS from '../connectors/ws.js';
-import {
-  as,
-  getPackagePath,
-  getRegistryOrigin,
-  parseMessageCli,
-  readDockerConfig,
-  stdoutWriteStart,
-} from '../utils/lib.js';
+import { as, getPackagePath, parseMessageCli, stdoutWriteStart } from '../utils/lib.js';
 import {
   CACHE_FILE_NAME,
   CLOUD_LOG_PREFIX,
@@ -30,7 +23,6 @@ import {
   CONFIG_FILE_NAME_A,
   CWD,
   PACKAGE_NAME,
-  REGISTRY_DOMAIN,
   UPLOAD_CHUNK_SIZE,
   UPLOAD_PERCENT_DIFF,
   UPLOAD_SPEED_INTERVAL,
@@ -42,11 +34,8 @@ import {
   UPLOAD_CHUNK_DELIMITER,
   UPLOAD_REQUEST_TIMEOUT,
   UPLOADED_FILE_MESSAGE,
-  VOLUME_LOCAL_POSTFIX_REGEX,
-  VOLUME_LOCAL_REGEX,
 } from 'conhos-vscode/dist/constants.js';
 import Inquirer from '../utils/inquirer.js';
-import { findVolumeByName } from 'conhos-vscode/dist/lib.js';
 import {
   CLI_COMMANDS,
   ENV_VARIABLE_REGEX,
@@ -152,9 +141,6 @@ export default class Deploy extends WS {
         case 'deployGitCli':
           this.gitCli(rawMessage);
           break;
-        case 'deployPrepareVolumeUploadCli':
-          this.prepareVolumeUpload(rawMessage);
-          break;
         case 'deployProgressCli':
           this.progress(rawMessage);
           break;
@@ -173,69 +159,6 @@ export default class Deploy extends WS {
       this.console.warn(`${CLOUD_LOG_PREFIX} ${msg}`, '');
     } else {
       stdoutWriteStart(msg.replaceAll(/\n/g, ''));
-    }
-  }
-
-  /**
-   * @private
-   * @param {WSMessageCli<'deployPrepareVolumeUploadCli'>} msg
-   */
-  async prepareVolumeUpload({ data: { url: _url, serviceName } }) {
-    if (!this.config) {
-      return;
-    }
-    const { services, volumes: volumesGlobal } = this.config;
-    const servKeys = Object.keys(services);
-    for (let i = 0; servKeys[i]; i++) {
-      const key = servKeys[i];
-      if (key === serviceName) {
-        const { volumes } = services[key];
-        if (!volumes) {
-          this.console.error(
-            'Something went wrong',
-            'Program got signal to upload volume, but volumes is undefined',
-            'Try again later'
-          );
-          break;
-        }
-        this.canClose = false;
-
-        for (let _i = 0; volumes[_i]; _i++) {
-          const volume = volumes[_i];
-          const name = volume.split(':')[0];
-          const vol = findVolumeByName({ volumes: volumesGlobal, name });
-          if (vol) {
-            continue;
-          }
-
-          const fileM = volume.match(VOLUME_LOCAL_REGEX);
-          if (!fileM) {
-            this.console.error(
-              `Service "${key}" has wrong volume "${volume}"`,
-              `It doesn't match to regexp ${VOLUME_LOCAL_REGEX}`
-            );
-            continue;
-          }
-          const filePath = fileM[0].replace(VOLUME_LOCAL_POSTFIX_REGEX, '');
-          const file = basename(filePath);
-          const url = `${_url}/${file}`;
-          const { message, status } = await this.uploadFileRequest({
-            filePath,
-            url,
-            service: serviceName,
-            fileName: file,
-            connId: this.connId,
-            tarball: false,
-          });
-          stdoutWriteStart('');
-          console[status](message, serviceName, url);
-          if (status === 'error') {
-            this.console.warn(`Failed to upload volume for service "${key}"`, filePath);
-            return this.exit(1);
-          }
-        }
-        this.canClose = true;
-      }
     }
   }
 

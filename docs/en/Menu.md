@@ -28,16 +28,6 @@
 </details>
 
 <details>
-  <summary>Hosting</summary>
-  
-- [Node.js](docs/HostingNode.md)
-- [Rust](docs/HostingRust.md)
-- [Python](docs/HostingPython.md)
-- [PHP](docs/HostingPhp.md)
-- [Golang](docs/HostingGolang.md)
-</details>
-
-<details>
 <summary>Details</summary>
 
 - [Changelog](docs/CHANGELOG.md)

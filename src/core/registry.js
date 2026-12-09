@@ -8,13 +8,10 @@
  * Copyright: kolserdav, All rights reserved (c)
  * Create Date: Fri Oct 23 2026 22:22:33 GMT+0700 (Krasnoyarsk Standard Time)
  ******************************************************************************************/
-import chalk from 'chalk';
 import WS from '../connectors/ws.js';
 import {
   getRegistryAuthOrigin,
   getRegistryOrigin,
-  getRegistryProxyOrigin,
-  readDockerConfig,
   parseMessageCli,
   getRegistryDomain,
 } from '../utils/lib.js';
@@ -23,7 +20,6 @@ import { tmpdir } from 'os';
 import { resolve } from 'path';
 import { mkdir } from 'fs/promises';
 import { CLI_COMMANDS } from '../types/interfaces.js';
-import { PACKAGE_NAME, REGISTRY_DOMAIN } from '../utils/constants.js';
 
 /**
  * @typedef {import('../connectors/ws.js').WSProps} WSProps
