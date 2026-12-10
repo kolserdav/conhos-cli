@@ -31,3 +31,7 @@ services:
       - MARIADB_USER=user
       - MARIADB_PASSWORD=pass
       - MARIADB_DATABASE=db_name
+    ports:
+      - port: 3305
+        public: false
+        type: proxy
