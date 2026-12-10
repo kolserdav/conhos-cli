@@ -23,7 +23,6 @@ services:
     image: docker.io/node
     active: true
     size: deci
-    restart: no
     git:
       url: https://github.com/kolserdav/conhos-next-example.git
       branch: master
@@ -33,3 +32,5 @@ services:
     volumes:
       - next:build:/home/app/.next
       - next:vendor:/home/app/node_modules
+    deploy:
+      restart: no

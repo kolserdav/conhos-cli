@@ -5,7 +5,6 @@ services:
     size: nano
     active: true
     pwd: ./
-    restart: on-failure
     git:
       url: https://github.com/kolserdav/conhos-wordpress
       branch: master
@@ -21,6 +20,8 @@ services:
         script_filename: /home/app/index.php
     environment:
       - PORT=9000
+    deploy:
+      restart: on-failure
   mariadb0:
     image: docker.io/mariadb
     size: micro
