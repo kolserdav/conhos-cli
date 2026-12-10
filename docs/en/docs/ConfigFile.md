@@ -335,13 +335,7 @@ domains:
   '3000': example.ru
 ```
 
-> In order for your own domain to work, be sure to make sure that in the hosting zone of this domain **two `A` records** are added from the IP node where your project is located, which refer to the domain itself **as well as to the domain with the `www` prefix**, for example `www.example.ru`.
-
-To get the IP of the project node, enter the command:
-
-```sh
-conhos ip
-```
+> To get your own domain working, ensure that **two `A` records** pointing to our web server's IP address (`176.119.21.81`) are added to the domain's hosting zone: one for the domain itself, and another for the domain with the `www` prefix (e.g., `www.example.ru`).
 
 For the changes to take effect, after changing the domain, enter the command:
 
