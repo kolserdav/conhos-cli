@@ -1,7 +1,7 @@
 name: wordpress
 services:
   php1:
-    image: docker.io/8.4-rc-fpm-bookworm
+    image: docker.io/php:8.4-rc-fpm-bookworm
     size: nano
     active: true
     pwd: ./
