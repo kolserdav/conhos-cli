@@ -16,6 +16,8 @@ ports:
     # for example, by modifying the 'location' setting, which will trigger a restart.
     script_filename: /var/www/html/index.php
     # Optional
+    domain: example.com # Custom domain
+    # Optional
     location: /path-url # Default "/"
     # Optional
     proxy_path: / # Default ""
@@ -41,6 +43,21 @@ ports:
         # Optional
         index: index.html
 ```
+
+## Using your own domain [![anchor](https://conhos.ru/images/icons/link.svg)](#custom-domain)
+
+To set up your domain, simply add the following field to the service configuration:
+
+```yml
+ports:
+  - port: 3000
+    public: true
+    type: proxy
+    # Optional
+    domain: example.ru
+```
+
+> To get your own domain working, ensure that **two `A` records** pointing to our web server's IP address (`176.119.21.81`) are added to the domain's hosting zone: one for the domain itself, and another for the domain with the `www` prefix (e.g., `www.example.ru`).
 
 ## Web server setup [![anchor](https://conhos.ru/images/icons/link.svg)](#web-server)
 
