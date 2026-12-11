@@ -287,7 +287,7 @@ To overwrite configuration files inside the container:
 # Optional
 configs:
   # - <relative from pwd path to the file>:<absolute path to the file inside the container>
-  - examples/mysql/config/my.cf:/etc/mysql/conf.d/custom.cnf
+  - examples/mysql/config/my.cnf:/etc/mysql/conf.d/custom.cnf
 ```
 
 > To connect a volume to the host system, use the [service volumes](#service-volumes) mechanism to save files between changes in the container
@@ -309,33 +309,18 @@ volumes:
 
 > The external volume reference `mysql0:mysql:/var/lib/mysql` allows different services within the same project to access the same set of files.
 
-### Running a script when starting a container [![anchor](https://conhos.ru/images/icons/link.svg)](#entrypoint)
+### Entry point [![anchor](https://conhos.ru/images/icons/link.svg)](#entrypoint)
 
-> Except for the `postgres` service, where you don't need to pass `entrypoint` to run scripts when creating, instead we pass the `/docker-entrypoint-initdb.d/init.sql` file inside the container via `volumes` with approximate contents:
+An optional parameter that overrides the default entry point (`ENTRYPOINT`) of a Docker image—similar to the `command` field in Kubernetes or `entrypoint` in Docker Compose.
 
-```sh
-#!/bin/sh
-config_path=/var/lib/postgresql/data/postgresql.conf
-echo "Add include dir to config $config_path"
-echo "include_dir='/etc/postgresql'" >> $config_path
+Use this if you need to execute a custom initialization script (for example, to install additional extensions) before the main process starts, or if you need to replace the image's executable file:
 
-```
-
-```yml
+```yaml
 # Optional
-entrypoint: ['install-extensions.sh']
+entrypoint: ['sh', 'install-extensions.sh']
 ```
 
-## Using your own domain [![anchor](https://conhos.ru/images/icons/link.svg)](#custom-domain)
-
-To set up your domain, simply add the following field to the service configuration:
-
-```yml
-domains:
-  '3000': example.ru
-```
-
-> To get your own domain working, ensure that **two `A` records** pointing to our web server's IP address (`176.119.21.81`) are added to the domain's hosting zone: one for the domain itself, and another for the domain with the `www` prefix (e.g., `www.example.ru`).
+---
 
 For the changes to take effect, after changing the domain, enter the command:
 
