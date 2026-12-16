@@ -15,6 +15,11 @@ ports:
     # Если меняете уже после создания, сервер может не подхватить изменение, нужно его дернуть
     # например изменив location на один перезапуск.
     script_filename: /var/www/html/index.php
+    # Опционально, только для type: php
+    # Имя индексного файла для запросов, заканчивающихся на "/".
+    # Передаётся в директиву fastcgi_index. Должно быть именем файла, не путём.
+    # По умолчанию "index.php".
+    script_index: index.php
     # Опционально
     domain: example.ru # Свой домен
     # Опционально
@@ -39,10 +44,25 @@ ports:
     # Опционально
     static:
       - location: /location
-        path: /path
+        path: /project # Может указывать на 'pwd' (/project) или на один из 'volumes' (volumes)
         # Опционально
         index: index.html
 ```
+
+## script_index [![якорь](https://conhos.ru/images/icons/link.svg)](#script-index)
+
+Опциональное свойство порта с `type: php`. Задаёт имя индексного файла, которое подставляется в директиву `fastcgi_index` nginx. Используется только для запросов, URI которых заканчивается на `/` (например, `/` или `/wp-admin/`), чтобы дополнить `$fastcgi_script_name` до имени файла.
+
+```yml
+ports:
+  - port: 9000
+    type: php
+    public: true
+    script_filename: /var/www/html/index.php
+    script_index: index.php
+```
+
+Если в вашем приложении корневой запрос `/` должен обрабатываться не `index.php`, а другим файлом, укажите его в `script_index`. Для WordPress и большинства PHP-приложений значение по умолчанию `index.php` подходит.
 
 ## Использование своего домена [![якорь](https://conhos.ru/images/icons/link.svg)](#custom-domain)
 
@@ -124,9 +144,9 @@ server  {
 
         # Настройки FCGI
         include /etc/nginx/fastcgi_params;
-        fastcgi_index "index.php";
-        fastcgi_param SCRIPT_FILENAME "/var/www/html/index.php";
-			  fastcgi_pass ${HOST}:${port};
+        fastcgi_index "${script_index}";
+        fastcgi_param SCRIPT_FILENAME "${script_filename}";
+        fastcgi_pass ${HOST}:${port};
 
         # Пользовательские заголовки
         ${HEADERS} # Подробнее ниже на странице

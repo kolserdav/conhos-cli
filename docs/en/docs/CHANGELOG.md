@@ -1,16 +1,18 @@
 # List of changes
 
-**6.0.0-12.12.2026**
+**6.0.5-16.12.2026**
 
-`[Core]` Added the ability to run any containers from public repositories
-`[Website]` Improved the appearance of the template selection screen when creating a project
-`[Website]` Updated the appearance and functionality of configuration templates
-`[CLI]` Improved link highlighting in logs
-`[Website]` Fixed a bug where events from other users/projects were displayed in projects with multiple services
-`[Website]` Removed the requirement to authorize a container registry if there is no need to add custom images
-`[Core]` Fixed a bug where removing a service from a project sometimes did not work on the first attempt
-`[Core, Extension, CLI]` Fixed `volumes` management logic
-`[Core, Extension, CLI]` Modified `configs` addition logic
+- `[Core]` Added the ability to run any containers from public repositories
+- `[Website]` Improved the appearance of the template selection screen when creating a project
+- `[Website]` Updated the appearance and functionality of configuration templates
+- `[CLI]` Improved link highlighting in logs
+- `[Website]` Fixed a bug where events from other users/projects were displayed in projects with multiple services
+- `[Website]` Removed the requirement to authorize a container registry if there is no need to add custom images
+- `[Core]` Fixed a bug where removing a service from a project sometimes did not work on the first attempt
+- `[Core, Extension, CLI]` Fixed `volumes` management logic
+- `[Core, Extension, CLI]` Modified `configs` addition logic
+- `[Core, Extension, CLI]` Fixed logic for managing `ports.static`
+- `[Core, Extension, CLI]` Fixed a bug that caused unnecessary container restarts when `deploy.restart.condition: none` was set
 
 **5.0.1-01.12.2026**
 

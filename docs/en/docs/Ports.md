@@ -15,6 +15,11 @@ ports:
     # If you make changes after the initial setup, the server might not pick them up; you’ll need to nudge it—
     # for example, by modifying the 'location' setting, which will trigger a restart.
     script_filename: /var/www/html/index.php
+    # Optional, php only
+    # Index file name for requests ending with "/".
+    # Passed to the fastcgi_index directive. Must be a file name, not a path.
+    # Defaults to "index.php".
+    script_index: index.php
     # Optional
     domain: example.com # Custom domain
     # Optional
@@ -39,10 +44,25 @@ ports:
     # Optional
     static:
       - location: /static
-        path: static
+        path: /project # Can point to 'pwd' (/project) or to one of the 'volumes' (volumes)
         # Optional
         index: index.html
 ```
+
+## script_index [![anchor](https://conhos.ru/images/icons/link.svg)](#script-index)
+
+An optional property for a port with `type: php`. Sets the index file name passed to nginx's `fastcgi_index` directive. It is used only for requests whose URI ends with `/` (e.g. `/` or `/wp-admin/`) to complete `$fastcgi_script_name` with a file name.
+
+```yml
+ports:
+  - port: 9000
+    type: php
+    public: true
+    script_filename: /var/www/html/index.php
+    script_index: index.php
+```
+
+If your application should handle the root request `/` with a file other than `index.php`, set it in `script_index`. For WordPress and most PHP applications the default `index.php` is fine.
 
 ## Using your own domain [![anchor](https://conhos.ru/images/icons/link.svg)](#custom-domain)
 
@@ -123,9 +143,9 @@ server {
 
         # FCGI settings
         include /etc/nginx/fastcgi_params;
-        fastcgi_index "index.php";
-        fastcgi_param SCRIPT_FILENAME "/var/www/html/index.php";
-	    fastcgi_pass ${HOST}:${port};
+        fastcgi_index "${script_index}";
+        fastcgi_param SCRIPT_FILENAME "${script_filename}";
+        fastcgi_pass ${HOST}:${port};
 
         # Custom headers
         ${HEADERS} # More details below on the page
