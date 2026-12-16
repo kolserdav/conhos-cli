@@ -1,37 +1,38 @@
-name: wordpress
+name: wordpress-real
 services:
   php1:
-    image: docker.io/php:8.4-rc-fpm-bookworm
     size: nano
-    active: true
-    pwd: ./
-    git:
-      url: https://github.com/kolserdav/conhos-wordpress
-      branch: master
-      untracked: checkout
-    entrypoint:
-      - ./entrypoint/install-extensions.sh
-      - ./entrypoint/chown.sh
-    command: php-fpm
+    image: docker.io/wordpress:php8.4-fpm-alpine
     ports:
       - port: 9000
-        public: true
         type: php
-        script_filename: /home/app/index.php
-    environment:
-      - PORT=9000
+        public: true
+        script_filename: /var/www/html$fastcgi_script_name
+        script_index: index.php
+        static:
+          - location: /.*\.(css|js|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|eot|map|webp|avif)$
+            path: /volumes/wordpress
+
+    active: true
     deploy:
       restart: on-failure
+    volumes:
+      - wordpress:/var/www/html
+    environment:
+      - WORDPRESS_DB_HOST=wordpress-real-mariadb0
+      - WORDPRESS_DB_USER=root
+      - WORDPRESS_DB_PASSWORD=pass
+      - WORDPRESS_DB_NAME=db_name
   mariadb0:
-    image: docker.io/mariadb
     size: micro
+    image: docker.io/mariadb
+    ports:
+      - port: 3306
+        type: proxy
+        public: false
     active: true
     environment:
       - MARIADB_ROOT_PASSWORD=pass
       - MARIADB_USER=user
       - MARIADB_PASSWORD=pass
       - MARIADB_DATABASE=db_name
-    ports:
-      - port: 3306
-        public: false
-        type: proxy
