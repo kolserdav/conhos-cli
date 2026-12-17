@@ -1,5 +1,10 @@
 # List of changes
 
+**6.0.6-17.12.2026**
+
+- `[Website, Extension]` Fixed behavior during the autocompletion of configuration file elements
+- `[Website, Extension]` Added inline suggestions for autocompleting default values
+
 **6.0.5-16.12.2026**
 
 - `[Core]` Added the ability to run any containers from public repositories

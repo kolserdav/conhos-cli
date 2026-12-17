@@ -4,7 +4,7 @@ NAME = cli-dev
 NAME_PROD = cli
 DOCKERFILE = Dockerfile.dev
 DOCKERFILE_PROD = Dockerfile
-TAG = 6.0.5
+TAG = 6.0.6
 
 deploy:
 	make build
