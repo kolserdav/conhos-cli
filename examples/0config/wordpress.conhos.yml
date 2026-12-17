@@ -31,6 +31,10 @@ services:
         type: proxy
         public: false
     active: true
+    deploy:
+      restart: on-failure
+    volumes:
+      - mariadb:/var/lib/mysql
     environment:
       - MARIADB_ROOT_PASSWORD=pass
       - MARIADB_USER=user
