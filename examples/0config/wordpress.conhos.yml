@@ -1,4 +1,4 @@
-name: wordpress-real
+name: wordpress
 services:
   php1:
     size: nano
