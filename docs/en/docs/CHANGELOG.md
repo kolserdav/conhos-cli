@@ -2,6 +2,7 @@
 
 **6.0.6-17.12.2026**
 
+- `[Website, Extension]` Added a description (memory, cores, monthly price) for each service `size` option in the autocomplete feature
 - `[Website, Extension]` Fixed behavior during the autocompletion of configuration file elements
 - `[Website, Extension]` Added inline suggestions for autocompleting default values
 
