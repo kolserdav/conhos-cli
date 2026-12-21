@@ -319,11 +319,3 @@ Use this if you need to execute a custom initialization script (for example, to 
 # Optional
 entrypoint: ['sh', 'install-extensions.sh']
 ```
-
----
-
-For the changes to take effect, after changing the domain, enter the command:
-
-```sh
-conhos deploy
-```

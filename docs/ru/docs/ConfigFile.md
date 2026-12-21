@@ -318,11 +318,3 @@ volumes:
 # Опционально
 entrypoint: ['sh', 'install-extensions.sh']
 ```
-
----
-
-Чтобы изменения вступили в силу, после смены домена введите команду:
-
-```sh
-conhos deploy
-```
