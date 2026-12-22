@@ -1,7 +1,9 @@
 # List of changes
 
-**6.0.6-17.12.2026**
+**6.0.6-IN_PROGRESS**
 
+- `[Website, Extension]` Added information regarding the costs of services and the overall project to the configuration file
+- `[Website, Extension]` Added a warning highlight for default passwords, serving as a reminder that they need to be changed
 - `[Website, Extension]` Added a description (memory, cores, monthly price) for each service `size` option in the autocomplete feature
 - `[Website, Extension]` Fixed behavior during the autocompletion of configuration file elements
 - `[Website, Extension]` Added inline suggestions for autocompleting default values
