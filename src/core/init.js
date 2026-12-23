@@ -403,7 +403,7 @@ export default class Init extends WS {
     _ports.push({
       port: parseInt(port, 10),
       type,
-      public: false,
+      public: false, // TODO remove it when update vscode
     });
 
     const anotherPort = await inquirer.confirm('Do you want to add another listened port?', false);
