@@ -14,7 +14,7 @@ services:
   node1:
   image: docker.io/node:latest # Node.js runtime
   size: mili # Service size (affects price)
-  active: true # Service started
+  active: true # [OPTIONAL] Service started
   pwd: examples/postgres # Path to the working folder (files and folders from this path will be uploaded to the cloud)
   configs: # [OPTIONAL] Upload additional files to the container
     - local:/path
@@ -107,9 +107,10 @@ Supported size types: _'pico' | 'nano' | 'micro' | 'mili' | 'santi' | 'deci' | '
 
 ### Active service [![anchor](https://conhos.ru/images/icons/link.svg)](#service-active)
 
-For a service to be added or updated, you must specify **true**. If **false** is specified, the service will be removed from the cloud
+If **false** is specified, the service will be removed from the cloud
 
 ```yml
+# Optional
 active: true
 ```
 

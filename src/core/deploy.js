@@ -562,8 +562,9 @@ export default class Deploy extends WS {
       mkdirSync(packageProjectPath, { recursive: true });
     }
 
+    const keys = Object.keys(services);
     const needToRemoveProject =
-      typeof Object.keys(services).find((item) => services[item].active) === 'undefined';
+      keys.filter((item) => services[item].active === false).length === keys.length;
     if (needToRemoveProject) {
       this.console.info('Starting remove project ', name);
     } else {

@@ -232,7 +232,6 @@ export default class Init extends WS {
         services: {
           node1: {
             image: 'node',
-            active: true,
             pwd: 'examples/hello-world',
             exclude: EXCLUDE_DEFAULT.node,
             size: /** @type {typeof as<ServiceSize>} */ (as)(sizes[SIZE_INDEX_DEFAULT].name),
@@ -334,7 +333,6 @@ export default class Init extends WS {
     this.services[this.getServiceName(image)] = {
       image,
       size: /** @type {typeof as<ServiceSize>} */ (as)(size),
-      active: true,
       pwd: undefined,
       exclude,
       command,
