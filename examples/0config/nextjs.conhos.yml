@@ -12,7 +12,6 @@ services:
       - port: 3000
         public: true
         type: proxy
-    active: true
     command: npm run start
     init_containers:
       - next_builder
@@ -21,7 +20,6 @@ services:
       - vendor:/home/app/node_modules
   next_builder:
     image: docker.io/node
-    active: true
     size: deci
     git:
       url: https://github.com/kolserdav/conhos-next-example.git

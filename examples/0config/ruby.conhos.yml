@@ -3,7 +3,6 @@ services:
   ruby0:
     image: docker.io/ruby
     size: nano
-    active: true
     git:
       url: https://github.com/kolserdav/conhos-ruby-example.git
       branch: master

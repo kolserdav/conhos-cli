@@ -7,7 +7,6 @@ services:
       - port: 3306
         type: proxy
         public: false
-    active: true
     volumes:
       - mysql:/var/lib/mysql
     environment:
@@ -24,7 +23,6 @@ services:
         public: true
         rewrite: /$2
         location: /das(/|$)(.*) # Run in subPath
-    active: true
     environment:
       - PMA_HOST=service-phpmyadmin-mysql0
       - PMA_PORT=3306

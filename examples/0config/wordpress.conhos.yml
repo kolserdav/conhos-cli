@@ -13,7 +13,6 @@ services:
           - location: /.*\.(css|js|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|eot|map|webp|avif)$
             path: /volumes/wordpress
 
-    active: true
     deploy:
       restart: on-failure
     volumes:
@@ -30,7 +29,6 @@ services:
       - port: 3306
         type: proxy
         public: false
-    active: true
     deploy:
       restart: on-failure
     volumes:

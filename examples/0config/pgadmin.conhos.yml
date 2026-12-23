@@ -3,7 +3,6 @@ services:
   postgres0:
     image: docker.io/postgres
     size: mili
-    active: true
     environment:
       - POSTGRES_USER=user
       - POSTGRES_PASSWORD=pass
@@ -11,7 +10,6 @@ services:
   pgadmin1:
     image: docker.io/pgadmin
     size: micro
-    active: true
     environment:
       - PGADMIN_DEFAULT_EMAIL=user@uyem.ru
       - PGADMIN_DEFAULT_PASSWORD=pass

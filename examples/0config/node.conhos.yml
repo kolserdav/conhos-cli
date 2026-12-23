@@ -3,7 +3,6 @@ services:
   node0:
     image: docker.io/node
     size: nano
-    active: true
     git:
       url: https://github.com/kolserdav/conhos-test-git.git
       branch: master

@@ -3,14 +3,12 @@ services:
   mongo0:
     image: docker.io/mongo
     size: micro
-    active: true
     environment:
       - MONGO_INITDB_ROOT_USERNAME=user
       - MONGO_INITDB_ROOT_PASSWORD=pass
   mongo_express0:
     image: docker.io/mongo_express
     size: pico
-    active: true
     ports:
       - port: 8081
         public: true
