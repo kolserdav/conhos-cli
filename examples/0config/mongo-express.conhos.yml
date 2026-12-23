@@ -17,6 +17,6 @@ services:
         type: proxy
     environment:
       - ME_CONFIG_BASICAUTH_USERNAME=admin
-      - ME_CONFIG_BASICAUTH_PASSWORD=password
+      - ME_CONFIG_BASICAUTH_PASSWORD=pass
       - ME_CONFIG_MONGODB_AUTH_USERNAME=user
       - ME_CONFIG_MONGODB_AUTH_PASSWORD=pass
