@@ -1,5 +1,9 @@
 # List of changes
 
+**7.0.1-IN_PROGRESS**
+
+- `[Website, Extension, CLI]` The `ports.public` field in the configuration file is now optional; it defaults to `false`
+
 **7.0.0-23.12.2026**
 
 - `[Website, Extension, CLI]` The `active` field in the configuration file is now optional; it defaults to `true`

@@ -10,6 +10,7 @@ Ports are a parameter of the [Service](./ConfigFile.md#services) level:
 ports:
   - port: 3000
     type: http
+    # Optional
     public: true # Defaults to false
     # Required when type: php
     # If you make changes after the initial setup, the server might not pick them up; you’ll need to nudge it—

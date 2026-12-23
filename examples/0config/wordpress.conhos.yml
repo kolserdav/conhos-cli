@@ -28,7 +28,6 @@ services:
     ports:
       - port: 3306
         type: proxy
-        public: false
     deploy:
       restart: on-failure
     volumes:

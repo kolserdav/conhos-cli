@@ -6,7 +6,6 @@ services:
     ports:
       - port: 3306
         type: proxy
-        public: false
     volumes:
       - mysql:/var/lib/mysql
     environment:
