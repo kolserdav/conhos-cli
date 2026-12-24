@@ -28,6 +28,13 @@
 </details>
 
 <details>
+  <summary>Hosting</summary>
+
+- [Wordpress](docs/Wordpress.md)
+
+</details>
+
+<details>
 <summary>Details</summary>
 
 - [Changelog](docs/CHANGELOG.md)

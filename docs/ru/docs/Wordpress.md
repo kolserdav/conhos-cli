@@ -34,7 +34,7 @@
 
 Сохраните файл в корне проекта, замените значения с комментариями и выполните деплой или попробуйте запустить данный конфиг в **онлайн песочнице** по кнопке ниже
 
-<a href="https://conhos.ru/sandbox/wordpress" style="padding: 8px 16px; background: #2ea44f; color: white; border-radius: 4px; text-decoration: none;">Онлайн песочница</a>
+<a href="https://conhos.ru/sandbox/wordpress" style="padding: 8px 16px; background: #526cfe; color: white; border-radius: 4px; text-decoration: none;">Онлайн песочница</a>
 
 ```yaml
 name: wordpress
@@ -77,6 +77,6 @@ services:
       - MARIADB_DATABASE=db_name # Укажите имя базы данных
 ```
 
-> Перед запуском в продакшене сверьте учётные данные подключения `WORDPRESS_DB_USER` / `WORDPRESS_DB_PASSWORD` и параметры пользователя в `mariadb0`, чтобы они совпадали[cite: 11]. Если нужно подключить свой домен, смотрите [здесь](./ConfigFile.md#custom-domain).
+> Перед запуском в продакшене сверьте учётные данные подключения `WORDPRESS_DB_USER` / `WORDPRESS_DB_PASSWORD` и параметры пользователя в `mariadb0`, чтобы они совпадали. Если нужно подключить свой домен, смотрите [здесь](./ConfigFile.md#custom-domain).
 
 ---
