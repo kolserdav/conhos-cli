@@ -2,7 +2,7 @@ name: mongo-express
 services:
   mongo0:
     image: docker.io/mongo
-    size: micro
+    size: mili
     environment:
       - MONGO_INITDB_ROOT_USERNAME=user
       - MONGO_INITDB_ROOT_PASSWORD=pass
@@ -20,8 +20,7 @@ services:
       - port: 8081
         public: true
         type: proxy
-    environment:
+    environment: 
+      - ME_CONFIG_MONGODB_URL=mongodb://user:pass@mongo-express-mongo0:27017/admin?authSource=admin
       - ME_CONFIG_BASICAUTH_USERNAME=admin
       - ME_CONFIG_BASICAUTH_PASSWORD=pass
-      - ME_CONFIG_MONGODB_AUTH_USERNAME=user
-      - ME_CONFIG_MONGODB_AUTH_PASSWORD=pass
