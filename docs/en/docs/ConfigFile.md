@@ -15,7 +15,7 @@ services:
   image: docker.io/node:latest # Node.js runtime
   size: mili # Service size (affects price)
   active: true # [OPTIONAL] Service started [true]
-  pwd: examples/postgres # Path to the working folder (files and folders from this path will be uploaded to the cloud)
+  pwd: examples/postgres # [OPTIONAL] Path to the working folder (files and folders from this path will be uploaded to the cloud)
   configs: # [OPTIONAL] Upload additional files to the container
     - local:/path
   entrypoint: ['install-extensions.sh'] # [OPTIONAL] Scripts to run when creating the container
@@ -263,6 +263,7 @@ This directory will be uploaded to the cloud and will become the working directo
 > If the `git` parameter is specified for the service, the given rule (`pwd`) will point to a directory within the Git project
 
 ```yml
+# Optional
 pwd: ./ # Relative path only
 ```
 
