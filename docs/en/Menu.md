@@ -30,6 +30,7 @@
 <details>
   <summary>Hosting</summary>
 
+- [Node.js](docs/HostingNode.md)
 - [Wordpress](docs/HostingWordpress.md)
 
 </details>
