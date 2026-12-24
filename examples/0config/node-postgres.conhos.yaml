@@ -1,0 +1,36 @@
+name: node-postgres
+services:
+  postgres0:
+    image: docker.io/postgres
+    size: mili
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=pass
+      - POSTGRES_DB=db_name
+    ports:
+      - port: 5432
+        type: proxy
+    volumes:
+      - postgres:/var/lib/postgresql
+    deploy:
+      restart: on-failure
+  node0:
+    image: docker.io/node
+    size: nano
+    git:
+      url: https://github.com/kolserdav/conhos-cli.git
+      branch: master
+      untracked: checkout
+    pwd: ./examples/postgres
+    ports:
+      - port: 3000
+        public: true
+        type: proxy
+    command: npm i && npm run start
+    environment:
+      - PORT=3000
+      - POSTGRES_HOST=node-postgres-postgres0
+      - POSTGRES_PORT=5432
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=pass
+      - POSTGRES_DB=db_name
