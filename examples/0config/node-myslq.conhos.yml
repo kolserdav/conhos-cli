@@ -1,0 +1,37 @@
+name: node-mysql
+services:
+  mysql0:
+    size: mili
+    image: docker.io/mysql
+    ports:
+      - port: 3306
+        type: proxy
+    volumes:
+      - mysql:/var/lib/mysql
+    deploy:
+      restart: on-failure
+    environment:
+      - MYSQL_ROOT_PASSWORD=pass
+      - MYSQL_USER=user
+      - MYSQL_PASSWORD=pass
+      - MYSQL_DATABASE=db_name
+  node0:
+    image: docker.io/node
+    size: nano
+    git:
+      url: https://github.com/kolserdav/conhos-cli.git
+      branch: master
+      untracked: checkout
+    pwd: ./examples/mysql
+    ports:
+      - port: 3000
+        public: true
+        type: proxy
+    command: npm i && npm run start
+    environment:
+      - PORT=3000
+      - MYSQL_HOST=node-mysql-mysql0
+      - MYSQL_PORT=3306
+      - MYSQL_USER=user
+      - MYSQL_PASSWORD=pass
+      - MYSQL_DATABASE=db_name

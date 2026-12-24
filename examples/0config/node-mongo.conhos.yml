@@ -1,0 +1,32 @@
+name: node-myongo
+services:
+  mongo0:
+    image: docker.io/mongo
+    size: mili
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=user
+      - MONGO_INITDB_ROOT_PASSWORD=pass
+    ports:
+      - port: 27017
+        type: proxy
+    volumes:
+      - mongo:/data/db
+    deploy:
+      restart: on-failure
+  node0:
+    image: docker.io/node
+    size: nano
+    git:
+      url: https://github.com/kolserdav/conhos-cli.git
+      branch: master
+      untracked: checkout
+    pwd: ./examples/mongo
+    ports:
+      - port: 3000
+        public: true
+        type: proxy
+    command: npm i && npm run start
+    environment:
+      - PORT=3000
+      - MONGO_CONNECT_URL=mongodb://user:pass@node-mongo-mongo0:27017/admin?authSource=admin
+      - MONGO_DATABASE=db_name
