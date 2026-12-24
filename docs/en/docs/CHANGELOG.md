@@ -2,6 +2,7 @@
 
 **7.0.2-IN_PROGRESS**
 
+- `[Website]` Fixed configuration examples, specifically for `mongo-express`
 - `[Website, Extension, CLI]` The `ports.public` field in the configuration file is now optional; it defaults to `false`
 
 **7.0.0-23.12.2026**
