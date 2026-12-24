@@ -18,7 +18,7 @@ services:
       - wordpress:/var/www/html
     environment:
       - WORDPRESS_DB_HOST=wordpress-mariadb0
-      - WORDPRESS_DB_USER=root
+      - WORDPRESS_DB_USER=user
       - WORDPRESS_DB_PASSWORD=pass
       - WORDPRESS_DB_NAME=db_name
   mariadb0:
