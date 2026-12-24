@@ -28,7 +28,7 @@ A major drawback of traditional hosting is rigid pricing tiers, which often forc
 
 For a full list of available sizes and their corresponding prices, please visit the [main page](https://conhos.ru#price).
 
-## Ready-to-use configuration (`wordpress.conhos.yml`)
+## Ready-to-use configuration ([wordpress.conhos.yml](https://github.com/kolserdav/conhos-cli/blob/master/examples/0config/wordpress.conhos.yml))
 
 Save this file to the root of your project, update the values marked with comments, and deploy it. Alternatively, you can test this configuration in our **online sandbox** by clicking the button below:
 
