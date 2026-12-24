@@ -1,4 +1,4 @@
-name: node-myongo
+name: node-mongo
 services:
   mongo0:
     image: docker.io/mongo
