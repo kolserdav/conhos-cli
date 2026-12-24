@@ -303,8 +303,7 @@ export default class Init extends WS {
 
     const GET_SERVICE_MESSAGE = 'Specify service start command';
 
-    const part1 = parts[1];
-    const part2 = parts[2];
+    const [, part1, part2] = parts;
 
     const phpDef = getPHPCommandDefault(
       firstPort !== undefined ? firstPort : fpm ? 9000 : PORT_DEFAULT.port,
