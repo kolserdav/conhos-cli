@@ -30,7 +30,7 @@
 <details>
   <summary>Hosting</summary>
 
-- [Wordpress](docs/Wordpress.md)
+- [Wordpress](docs/HostingWordpress.md)
 
 </details>
 
