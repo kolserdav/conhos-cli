@@ -66,4 +66,4 @@ services:
 
 - [Node.js + PostgreSQL](./HostingNodePostgres.md) — готовый конфиг с постоянным томом для базы данных PostgreSQL.
 - [Node.js + MySQL](./HostingNodeMysql.md) — классический бэкенд-стек с непубличным сервисом MySQL и сохранением данных.
-- [Node.js + MongoDB](./HostingNodeMongodb.md) — документная база данных для гибких JavaScript-приложений.
+- [Node.js + MongoDB](./HostingNodeMongo.md) — документная база данных для гибких JavaScript-приложений.

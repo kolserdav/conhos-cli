@@ -66,4 +66,4 @@ Need a database or a more advanced setup for your Node.js app? Check out these e
 
 - [Node.js + PostgreSQL](./HostingNodePostgres.md) — Ready-to-use config with a persistent PostgreSQL database.
 - [Node.js + MySQL](./HostingNodeMysql.md) — Classic backend stack with a non-public MySQL service and volumes.
-- [Node.js + MongoDB](./HostingNodeMongodb.md) — Document database setup for scalable JavaScript apps.
+- [Node.js + MongoDB](./HostingNodeMongo.md) — Document database setup for scalable JavaScript apps.
