@@ -12,7 +12,6 @@ services:
         static:
           - location: /.*\.(css|js|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|eot|map|webp|avif)$
             path: /volumes/wordpress
-
     deploy:
       restart: on-failure
     volumes:
