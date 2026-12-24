@@ -6,8 +6,15 @@ services:
     environment:
       - MONGO_INITDB_ROOT_USERNAME=user
       - MONGO_INITDB_ROOT_PASSWORD=pass
-  mongo_express0:
-    image: docker.io/mongo_express
+    ports:
+      - port: 27017
+        type: proxy
+    volumes:
+      - mongo:/data/db
+    deploy:
+      restart: on-failure
+  mongo-express0:
+    image: docker.io/mongo-express
     size: pico
     ports:
       - port: 8081

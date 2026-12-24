@@ -7,9 +7,20 @@ services:
       - POSTGRES_USER=user
       - POSTGRES_PASSWORD=pass
       - POSTGRES_DB=db_name
+    ports:
+      - port: 5432
+        type: proxy
+    volumes:
+      - postgres:/var/lib/postgresql
+    deploy:
+      restart: on-failure
   pgadmin1:
-    image: docker.io/pgadmin
+    image: docker.io/dpage/pgadmin4
     size: micro
+    ports:
+      - port: 80
+        type: proxy
+        public: true
     environment:
-      - PGADMIN_DEFAULT_EMAIL=user@uyem.ru
+      - PGADMIN_DEFAULT_EMAIL=user@email.domain
       - PGADMIN_DEFAULT_PASSWORD=pass

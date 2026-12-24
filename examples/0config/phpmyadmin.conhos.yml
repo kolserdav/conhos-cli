@@ -8,6 +8,8 @@ services:
         type: proxy
     volumes:
       - mysql:/var/lib/mysql
+    deploy:
+      restart: on-failure
     environment:
       - MYSQL_ROOT_PASSWORD=pass
       - MYSQL_USER=user
@@ -22,7 +24,9 @@ services:
         public: true
         rewrite: /$2
         location: /das(/|$)(.*) # Run in subPath
+    deploy:
+      restart: on-failure
     environment:
-      - PMA_HOST=service-phpmyadmin-mysql0
+      - PMA_HOST=phpmyadmin-mysql0
       - PMA_PORT=3306
       - PMA_ABSOLUTE_URI=https://my-domain.cloud.conhos.ru/das/
