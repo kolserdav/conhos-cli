@@ -30,11 +30,11 @@ For a full list of available sizes and their corresponding prices, please visit 
 
 ---
 
-## Ready-to-use configuration ([python-postgre.conhos.yml](https://github.com/kolserdav/conhos-cli/blob/master/examples/0config/python-postgre.conhos.yml))
+## Ready-to-use configuration ([python-postgres.conhos.yml](https://github.com/kolserdav/conhos-cli/blob/master/examples/0config/python-postgres.conhos.yml))
 
 Save this file to the root of your project, replace the credentials and connection settings if needed, and deploy. You can also test this configuration in our **online sandbox**:
 
-<a href="https://conhos.ru/sandbox/python-postgre" style="padding: 8px 16px; background: #526cfe; color: white; border-radius: 4px; text-decoration: none;">Online Sandbox</a>
+<a href="https://conhos.ru/sandbox/python-postgres" style="padding: 8px 16px; background: #526cfe; color: white; border-radius: 4px; text-decoration: none;">Online Sandbox</a>
 
 ```yaml
 name: python-postgre

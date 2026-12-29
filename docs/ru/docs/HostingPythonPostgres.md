@@ -30,11 +30,11 @@
 
 ---
 
-## Готовая конфигурация ([python-postgre.conhos.yml](https://github.com/kolserdav/conhos-cli/blob/master/examples/0config/python-postgre.conhos.yml))
+## Готовая конфигурация ([python-postgres.conhos.yml](https://github.com/kolserdav/conhos-cli/blob/master/examples/0config/python-postgres.conhos.yml))
 
 Сохраните файл в корне проекта, замените пароли и параметры подключения при необходимости, после чего выполните деплой. Также можно протестировать этот конфиг в **онлайн-песочнице**:
 
-<a href="https://conhos.ru/sandbox/python-postgre" style="padding: 8px 16px; background: #526cfe; color: white; border-radius: 4px; text-decoration: none;">Онлайн-песочница</a>
+<a href="https://conhos.ru/sandbox/python-postgres" style="padding: 8px 16px; background: #526cfe; color: white; border-radius: 4px; text-decoration: none;">Онлайн-песочница</a>
 
 ```yaml
 name: python-postgre
