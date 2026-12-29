@@ -19,6 +19,8 @@ def publish_message(message: dict, queue: str = "hello"):
         host=RABBIT_HOST,
         port=RABBIT_PORT,
         credentials=credentials,
+        heartbeat=60,
+        blocked_connection_timeout=30,
     )
     connection = pika.BlockingConnection(params)
     try:
