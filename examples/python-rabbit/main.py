@@ -82,14 +82,14 @@ def hello_world():
     for name, value in request.headers.items():
         print(f"{name}: {value}")
 
+    msg = "Hello, Python Rabbit 2!"
+
     try:
-        result = publish_and_get(
-            {"msg": "Hello, Python Rabbit 1!", "path": request.path}
-        )
+        result = publish_and_get({"msg": msg, "path": request.path})
     except pika.exceptions.AMQPConnectionError as e:
         return f"RabbitMQ error: {e}", 500
 
-    return f"Hello, Python Rabbit 1! rabbit={result}"
+    return f"{msg} rabbit={result}"
 
 
 if __name__ == "__main__":
