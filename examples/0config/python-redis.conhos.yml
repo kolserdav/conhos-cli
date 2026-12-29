@@ -1,0 +1,41 @@
+name: python-postgre
+services:
+  redis0:
+    image: docker.io/redis
+    size: micro
+    ports:
+      - port: 6379
+        type: proxy
+    command: |
+      redis-server \
+        --appendonly yes \
+        --databases 2 \
+        --save 900 1 \
+        --save 300 10 \
+        --save 60 10000 \
+        --requirepass $REDIS_PASSWORD \
+        --maxclients 100
+    volumes:
+      - redis:/data
+    configs:
+      - sysctl.conf:/etc/sysctl.d/custom.conf
+    environment:
+      - REDIS_PASSWORD=pass
+  python0:
+    image: docker.io/python
+    size: nano
+    git:
+      url: https://github.com/kolserdav/conhos-cli.git
+      branch: master
+      untracked: checkout
+    pwd: ./examples/python-redis
+    ports:
+      - port: 3000
+        public: true
+        type: proxy
+    command: python -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt && python main.py
+    environment:
+      - PORT=3000
+      - REDIS_HOST=python-redis-redis0
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=pass
