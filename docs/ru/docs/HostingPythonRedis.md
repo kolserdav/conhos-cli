@@ -56,8 +56,6 @@ services:
         --maxclients 100
     volumes:
       - redis:/data
-    configs:
-      - sysctl.conf:/etc/sysctl.d/custom.conf
     deploy:
       restart: on-failure
     environment:
