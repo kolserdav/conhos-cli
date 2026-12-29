@@ -1,37 +1,37 @@
-  name: python-rabbit
-  services:
-    rabbit0:
-      image: docker.io/rabbitmq:3-management
-      size: mili
-      ports:
-        - port: 5672
-          type: proxy
-        - port: 15672
-          public: true
-          type: proxy
-      volumes:
-        - redis:/data
-      deploy:
-        restart: on-failure
-      environment:
-        - RABBITMQ_DEFAULT_USER=user
-        - RABBITMQ_DEFAULT_PASS=password
-    python0:
-      image: docker.io/python
-      size: nano
-      git:
-        url: https://github.com/kolserdav/conhos-cli.git
-        branch: master
-        untracked: checkout
-      pwd: ./examples/python-rabbit
-      ports:
-        - port: 3000
-          public: true
-          type: proxy
-      command: python -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt && python main.py
-      environment:
-        - PORT=3000
-        - RABBIT_HOST=python-rabbit-rabbit0
-        - RABBIT_PORT=5672
-        - RABBIT_USER=user
-        - RABBIT_PASSWORD=password
+name: python-rabbit
+services:
+  rabbit0:
+    image: docker.io/rabbitmq:3-management
+    size: mili
+    ports:
+      - port: 5672
+        type: proxy
+      - port: 15672
+        public: true
+        type: proxy
+    volumes:
+      - redis:/var/lib/rabbitmq
+    deploy:
+      restart: on-failure
+    environment:
+      - RABBITMQ_DEFAULT_USER=user
+      - RABBITMQ_DEFAULT_PASS=password
+  python0:
+    image: docker.io/python
+    size: nano
+    git:
+      url: https://github.com/kolserdav/conhos-cli.git
+      branch: master
+      untracked: checkout
+    pwd: ./examples/python-rabbit
+    ports:
+      - port: 3000
+        public: true
+        type: proxy
+    command: python -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt && python main.py
+    environment:
+      - PORT=3000
+      - RABBIT_HOST=python-rabbit-rabbit0
+      - RABBIT_PORT=5672
+      - RABBIT_USER=user
+      - RABBIT_PASSWORD=password

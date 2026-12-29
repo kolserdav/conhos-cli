@@ -31,6 +31,7 @@
   <summary>Hosting</summary>
 
 - [Node.js](docs/HostingNode.md)
+- [Python](docs/HostingPython.md)
 - [Wordpress](docs/HostingWordpress.md)
 
 </details>
