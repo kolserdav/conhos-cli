@@ -1,0 +1,35 @@
+name: redisinsight
+services:
+  redis0:
+    image: docker.io/redis
+    size: micro
+    ports:
+      - port: 6379
+        type: proxy
+    command: |
+      redis-server \
+        --appendonly yes \
+        --databases 2 \
+        --save 900 1 \
+        --save 300 10 \
+        --save 60 10000 \
+        --requirepass $REDIS_PASSWORD \
+        --maxclients 100
+    volumes:
+      - redis:/data
+    deploy:
+      restart: on-failure
+    environment:
+      - REDIS_PASSWORD=pass
+  redisinsight0:
+    image: docker.io/redis/redisinsight
+    size: nano
+    ports:
+      - port: 5540
+        public: true
+        type: proxy
+    environment:
+      - RI_REDIS_HOST=redisinsight-redis0
+      - RI_REDIS_PORT=6379
+      - RI_REDIS_PASSWORD=pass
+      - RI_PROXY_PATH=/das
