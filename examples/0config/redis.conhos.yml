@@ -1,4 +1,4 @@
-name: redisinsight
+name: redis
 services:
   redis0:
     image: docker.io/redis
@@ -29,7 +29,7 @@ services:
         public: true
         type: proxy
     environment:
-      - RI_REDIS_HOST=redisinsight-redis0
+      - RI_REDIS_HOST=redis-redis0
       - RI_REDIS_PORT=6379
       - RI_REDIS_PASSWORD=pass
       - RI_PROXY_PATH=/das
