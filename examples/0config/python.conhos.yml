@@ -1,0 +1,17 @@
+name: python
+services:
+  python0:
+    image: docker.io/python
+    size: nano
+    git:
+      url: https://github.com/kolserdav/conhos-cli.git
+      branch: master
+      untracked: checkout
+    pwd: ./examples/python
+    ports:
+      - port: 3000
+        public: true
+        type: proxy
+    command: python -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt && python main.py
+    environment:
+      - PORT=3000
