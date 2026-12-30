@@ -10,7 +10,7 @@
 ports:
   - port: 3000
     # Опционально
-    type: proxy # proxy | php
+    type: proxy # proxy | php [proxy]
     # Опционально
     public: true # По умолчанию false
     # Обязательно когда type: php
