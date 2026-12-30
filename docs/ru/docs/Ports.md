@@ -9,6 +9,7 @@
 ```yml
 ports:
   - port: 3000
+    # Опционально
     type: proxy # proxy | php
     # Опционально
     public: true # По умолчанию false

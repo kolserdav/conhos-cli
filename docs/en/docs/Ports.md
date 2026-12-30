@@ -9,7 +9,8 @@ Ports are a parameter of the [Service](./ConfigFile.md#services) level:
 ```yml
 ports:
   - port: 3000
-    type: http
+    # Optional
+    type: proxy # proxy | php [proxy]
     # Optional
     public: true # Defaults to false
     # Required when type: php

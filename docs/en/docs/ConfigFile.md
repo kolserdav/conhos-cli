@@ -16,6 +16,7 @@ services:
   size: mili # Service size (affects price)
   active: true # [OPTIONAL] Service started [true]
   pwd: examples/postgres # [OPTIONAL] Path to the working folder (files and folders from this path will be uploaded to the cloud)
+  working_dir: /home/conhos # [OPTIONAL] Working directory inside the container
   configs: # [OPTIONAL] Upload additional files to the container
     - local:/path
   entrypoint: ['install-extensions.sh'] # [OPTIONAL] Scripts to run when creating the container
