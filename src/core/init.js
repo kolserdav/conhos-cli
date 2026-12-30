@@ -394,14 +394,8 @@ export default class Init extends WS {
       }
     );
 
-    /**
-     * @type {any}
-     */
-    const type = await inquirer.list('Select port type', PORT_TYPES, 0);
-
     _ports.push({
       port: parseInt(port, 10),
-      type,
     });
 
     const anotherPort = await inquirer.confirm('Do you want to add another listened port?', false);

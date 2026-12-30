@@ -1,7 +1,11 @@
 # List of changes
 
-**7.0.2-IN_PROGRESS**
+**7.0.2-30.12.2026**
 
+- `[Website, Extension, CLI]` Added an optional `configs` field
+- `[Website, Extension, CLI]` Added an optional `service.pull_policy` field
+- `[Website, Extension, CLI]` Added an optional `service.working_dir` field
+- `[Website, Extension, CLI]` The `ports.type` field in the configuration file is now optional; it defaults to `proxy`
 - `[Core]` Fixed bugs related to git synchronization
 - `[Website]` Removed the restriction on changing the `image` for a service
 - `[Website]` Fixed configuration examples, specifically for `mongo-express`
