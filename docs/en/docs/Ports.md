@@ -74,7 +74,6 @@ To set up your domain, simply add the following field to the service configurati
 ports:
   - port: 3000
     public: true
-    type: proxy
     # Optional
     domain: example.ru
 ```

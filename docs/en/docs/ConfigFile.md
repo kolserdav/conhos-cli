@@ -17,7 +17,8 @@ services:
   active: true # [OPTIONAL] Service started [true]
   pwd: examples/postgres # [OPTIONAL] Path to the working folder (files and folders from this path will be uploaded to the cloud)
   working_dir: /home/conhos # [OPTIONAL] Working directory inside the container
-  configs: # [OPTIONAL] Upload additional files to the container
+  pull_policy: missing # [OPTIONAL] Image pull policy
+  configs: # [OPTIONAL] Upload additional files to the container <file name | global config name>:<path inside the container>
     - local:/path
   entrypoint: ['install-extensions.sh'] # [OPTIONAL] Scripts to run when creating the container
   exclude: # [OPTIONAL] Exclude files and folders (path relative to root "pwd")
@@ -58,6 +59,29 @@ name: my-awesome-project
 ```
 
 **You strictly need to ensure that this field is unique between different projects, otherwise one of your projects will overwrite another project in the cloud.**
+
+### Defining a Global Config [![anchor](https://conhos.ru/images/icons/link.svg)](#configs)
+
+Declaring files and their contents directly within the configuration file.
+This is used to inject files into a container via the [service configuration](#service-configs) mechanism.
+
+```yml
+# Optional
+configs:
+config.sh: # Name of the config
+content: | # Mandatory field containing multi-line content
+  #! /bin/sh
+  # Multi-line file
+```
+
+Usage example:
+
+```yml
+configs:
+  - config.sh:/config.sh # The file 'config.sh' will be mounted at the root of the file system
+```
+
+> If a file with the same name (e.g., `config.sh`) exists in the current working directory (`pwd`), the global config will take precedence.
 
 ### Services [![anchor](https://conhos.ru/images/icons/link.svg)](#services)
 
@@ -268,6 +292,30 @@ This directory will be uploaded to the cloud and will become the working directo
 pwd: ./ # Relative path only
 ```
 
+### Working directory inside the container [![anchor](https://conhos.ru/images/icons/link.svg)](#service-working-dir)
+
+This directory will serve as the working directory inside the container.
+
+> If the `git` or `pwd` parameter is specified for a service but this setting is omitted, the default path `/home/conhos` will be used. Otherwise, this field is passed to the container as `undefined`, in which case the value defined in the `Dockerfile` will be inherited.
+
+```yml
+# Optional
+working_dir: /home/conhos # Absolute path only
+```
+
+### Image Pull Policy [![anchor](https://conhos.ru/images/icons/link.svg)](#service-pull-policy)
+
+Defines the behavior for pulling a container image from a registry when a container restarts.
+Two values ​​are supported:
+
+- `missing` (default): The image will be pulled only if it has not been downloaded previously.
+- `always`: The image will be pulled every time the container restarts.
+
+```yml
+# Optional
+pull_policy: missing
+```
+
 ### Excludes [![anchor](https://conhos.ru/images/icons/link.svg)](#exclude)
 
 List of child files or folders that should not be uploaded to the cloud
@@ -282,14 +330,14 @@ exclude:
 
 ### Connecting a config [![anchor](https://conhos.ru/images/icons/link.svg)](#service-configs)
 
-To overwrite configuration files inside the container:
+Injecting files into a container:
 
 > This method is only suitable for embedding small files, and is used to overwrite the default configuration files inside the container. To load application files, you need to use [pwd](#pwd)
 
 ```yml
 # Optional
 configs:
-  # - <relative from pwd path to the file>:<absolute path to the file inside the container>
+  # - <relative from pwd path to the file | global config name>:<absolute path to the file inside the container>
   - examples/mysql/config/my.cnf:/etc/mysql/conf.d/custom.cnf
 ```
 

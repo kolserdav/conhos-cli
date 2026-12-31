@@ -74,7 +74,6 @@ ports:
 ports:
   - port: 3000
     public: true
-    type: proxy
     # Опционально
     domain: example.ru
 ```
