@@ -1,0 +1,19 @@
+name: php
+services:
+  php1:
+    size: nano
+    image: docker.io/php:8.2.37-fpm-trixie
+    git:
+      url: https://github.com/kolserdav/conhos-cli.git
+      branch: master
+      untracked: checkout
+    pwd: ./examples/php
+    working_dir: /home/conhos
+    ports:
+      - port: 9000
+        type: php
+        public: true
+        script_filename: /home/conhos$fastcgi_script_name
+        script_index: index.php
+    deploy:
+      restart: on-failure
