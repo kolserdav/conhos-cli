@@ -1,7 +1,7 @@
 name: php-mysql
 services:
   php1:
-    size: nano
+    size: micro
     image: docker.io/php:8.2.37-fpm-trixie
     git:
       url: https://github.com/kolserdav/conhos-cli.git
@@ -17,7 +17,11 @@ services:
         script_index: index.php
     deploy:
       restart: on-failure
-    command: ./extensions.sh && php-fpm
+    entrypoint:
+      - sh ./extensions.sh
+    command: php-fpm
+    volumes:
+      - extensions:/usr/local/lib/php/extensions/no-debug-non-zts-20220829
     environment:
       - MYSQL_HOST=php-mysql-mysql0
       - MYSQL_PORT=3306

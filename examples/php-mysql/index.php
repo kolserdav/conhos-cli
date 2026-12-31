@@ -51,7 +51,7 @@ try {
 
     echo json_encode([
         'status'      => 'OK',
-        'message'     => 'Подключение к базе данных успешно',
+        'message'     => 'Connected to database',
         'mysql_version' => $version['v'],
         'database'    => $dbName['d'],
         'server_time' => $now['t'],
