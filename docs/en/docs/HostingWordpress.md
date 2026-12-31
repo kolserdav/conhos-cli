@@ -63,7 +63,6 @@ services:
     image: docker.io/mariadb
     ports:
       - port: 3306
-        type: proxy
     deploy:
       restart: on-failure
     volumes:

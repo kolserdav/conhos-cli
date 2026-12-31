@@ -5,10 +5,8 @@ services:
     size: mili
     ports:
       - port: 5672
-        type: proxy
       - port: 15672
         public: true
-        type: proxy
     volumes:
       - redis:/var/lib/rabbitmq
     deploy:

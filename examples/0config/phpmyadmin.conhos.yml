@@ -5,7 +5,6 @@ services:
     image: docker.io/mysql
     ports:
       - port: 3306
-        type: proxy
     volumes:
       - mysql:/var/lib/mysql
     deploy:
@@ -20,7 +19,6 @@ services:
     image: docker.io/phpmyadmin
     ports:
       - port: 80
-        type: proxy
         public: true
         rewrite: /$2
         location: /das(/|$)(.*) # Run in subPath

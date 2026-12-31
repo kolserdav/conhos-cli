@@ -5,7 +5,6 @@ services:
     size: micro
     ports:
       - port: 6379
-        type: proxy
     command: |
       redis-server \
         --appendonly yes \
@@ -27,7 +26,6 @@ services:
     ports:
       - port: 5540
         public: true
-        type: proxy
     environment:
       - RI_REDIS_HOST=redis-redis0
       - RI_REDIS_PORT=6379

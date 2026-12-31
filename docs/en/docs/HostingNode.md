@@ -50,7 +50,6 @@ services:
     ports:
       - port: 3000
         public: true
-        type: proxy
     command: npm i && npm run start
     environment:
       - PORT=3000

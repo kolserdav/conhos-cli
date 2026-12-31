@@ -48,7 +48,6 @@ services:
       - POSTGRES_DB=db_name # Укажите имя базы данных
     ports:
       - port: 5432
-        type: proxy
     volumes:
       - postgres:/var/lib/postgresql
     deploy:
@@ -64,7 +63,6 @@ services:
     ports:
       - port: 3000
         public: true
-        type: proxy
     command: python -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt && python main.py
     environment:
       - PORT=3000

@@ -48,7 +48,6 @@ services:
       - POSTGRES_DB=db_name # Specify your database name
     ports:
       - port: 5432
-        type: proxy
     volumes:
       - postgres:/var/lib/postgresql
     deploy:
@@ -64,7 +63,6 @@ services:
     ports:
       - port: 3000
         public: true
-        type: proxy
     command: npm i && npm run start
     environment:
       - PORT=3000

@@ -50,7 +50,6 @@ services:
     ports:
       - port: 3000
         public: true
-        type: proxy
     command: python -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt && python main.py
     environment:
       - PORT=3000

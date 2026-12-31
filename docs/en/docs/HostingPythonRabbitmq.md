@@ -44,10 +44,8 @@ services:
     size: mili
     ports:
       - port: 5672
-        type: proxy
       - port: 15672
         public: true
-        type: proxy
     volumes:
       - rabbitmq:/var/lib/rabbitmq
     deploy:
@@ -66,7 +64,6 @@ services:
     ports:
       - port: 3000
         public: true
-        type: proxy
     command: python -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt && python main.py
     environment:
       - PORT=3000

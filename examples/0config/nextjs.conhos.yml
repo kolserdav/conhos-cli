@@ -11,14 +11,13 @@ services:
     ports:
       - port: 3000
         public: true
-        type: proxy
     command: npm run start
     init_containers:
-      - next_builder
+      - next-builder
     volumes:
       - build:/home/app/.next
       - vendor:/home/app/node_modules
-  next_builder:
+  next-builder:
     image: docker.io/node
     size: deci
     git:

@@ -44,7 +44,6 @@ services:
     image: docker.io/mysql
     ports:
       - port: 3306
-        type: proxy
     volumes:
       - mysql:/var/lib/mysql
     deploy:
@@ -65,7 +64,6 @@ services:
     ports:
       - port: 3000
         public: true
-        type: proxy
     command: npm i && npm run start
     environment:
       - PORT=3000

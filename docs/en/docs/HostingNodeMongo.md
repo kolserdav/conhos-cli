@@ -47,7 +47,6 @@ services:
       - MONGO_INITDB_ROOT_PASSWORD=pass # Set your own password
     ports:
       - port: 27017
-        type: proxy
     volumes:
       - mongo:/data/db
     deploy:
@@ -63,7 +62,6 @@ services:
     ports:
       - port: 3000
         public: true
-        type: proxy
     command: npm i && npm run start
     environment:
       - PORT=3000
