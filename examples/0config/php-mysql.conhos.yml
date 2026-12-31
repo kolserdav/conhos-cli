@@ -17,6 +17,7 @@ services:
         script_index: index.php
     deploy:
       restart: on-failure
+    command: extensions.sh && php-fpm
     environment:
       - MYSQL_HOST=php-mysql-mysql0
       - MYSQL_PORT=3306
